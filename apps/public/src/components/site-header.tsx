@@ -1,6 +1,6 @@
 "use client";
 
-import { ButtonLink, Container } from "@repo/ui";
+import { Container } from "@repo/ui";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { sections } from "@/config/site";
@@ -33,7 +33,7 @@ export function SiteHeader() {
         >
           <nav aria-label={t("label")}>
             <ul className="flex flex-col md:flex-row md:gap-7">
-              {sections.map(({ id, href }) => (
+              {sections.filter((s) => s.id !== "contact").map(({ id, href }) => (
                 <li key={id}>
                   <Link
                     href={href}
@@ -64,7 +64,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <ButtonLink href="#contact" onClick={close}>{t("cta")}</ButtonLink>
+          <Link href="/contact" className="ui-button ui-button-primary" onClick={close}>{t("cta")}</Link>
         </div>
       </Container>
     </header>
