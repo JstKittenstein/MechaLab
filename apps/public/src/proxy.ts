@@ -1,0 +1,12 @@
+import { refreshSession } from "@repo/db/proxy";
+import createMiddleware from "next-intl/middleware";
+import type { NextRequest } from "next/server";
+import { routing } from "./i18n/routing";
+
+const intl = createMiddleware(routing);
+
+export function proxy(request: NextRequest) {
+  return refreshSession(request, intl(request));
+}
+
+export const config = { matcher: ["/((?!api|_next|.*\\..*).*)"] };
