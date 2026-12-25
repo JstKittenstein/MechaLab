@@ -1,0 +1,36 @@
+import { Container } from "@repo/ui";
+import type { Metadata } from "next";
+import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { use } from "react";
+import { ContactCta } from "@/components/contact-cta";
+import { PageIntro } from "@/components/page-intro";
+import { ProjectPreview } from "@/components/project-preview";
+import { projects } from "@/content/projects";
+import { pageMetadata } from "@/i18n/metadata";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/work">): Promise<Metadata> {
+  return pageMetadata((await params).locale, "work.title", "work.lead");
+}
+
+export default function Page({ params }: PageProps<"/[locale]/work">) {
+  setRequestLocale(use(params).locale as "id" | "en");
+  const t = useTranslations("work");
+  return (
+    <>
+      <PageIntro title={t("title")} lead={t("lead")} />
+      <Container className="pb-24">
+        {projects.length === 0 ? (
+          <p className="ui-lead">{t("none")}</p>
+        ) : (
+          <ul className="grid gap-6 md:grid-cols-2">
+            {projects.map((p, i) => (
+              <ProjectPreview key={p.slug} project={p} heading="h2" className={i === 0 ? "md:col-span-2" : ""} />
+            ))}
+          </ul>
+        )}
+      </Container>
+      <ContactCta />
+    </>
+  );
+}

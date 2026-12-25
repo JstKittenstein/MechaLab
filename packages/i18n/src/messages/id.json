@@ -34,24 +34,85 @@
     "title": "Tiga lapisan membuat game berjalan",
     "world": {
       "title": "Pembuatan dunia",
-      "body": "Peta, lingkungan, dan tata level yang memandu pemain dan tetap ringan di ponsel."
+      "body": "Peta, lingkungan, dan tata level yang memandu pemain dan tetap ringan di ponsel.",
+      "capabilities": [
+        "Tata letak peta dan level",
+        "Pembuatan medan dan lingkungan",
+        "Penataan part dan pencahayaan yang memperhatikan performa"
+      ],
+      "deliverables": [
+        "File place yang bisa dimainkan",
+        "Susunan model yang rapi",
+        "Catatan tata letak dan cara mengubahnya"
+      ]
     },
     "systems": {
       "title": "Sistem permainan",
-      "body": "Skrip Luau untuk alur inti, progres, dan logika multipemain, dengan server sebagai penentu."
+      "body": "Skrip Luau untuk alur inti, progres, dan logika multipemain, dengan server sebagai penentu.",
+      "capabilities": [
+        "Skrip alur inti permainan",
+        "Progres dan penyimpanan data",
+        "Logika multipemain yang ditentukan server"
+      ],
+      "deliverables": [
+        "Kode Luau di proyek Anda",
+        "Catatan pemasangan dan konfigurasi",
+        "Daftar uji untuk alur permainan"
+      ]
     },
     "interface": {
       "title": "Antarmuka game",
-      "body": "Menu, HUD, dan umpan balik yang jelas di layar sentuh, mouse, maupun gamepad."
-    }
+      "body": "Menu, HUD, dan umpan balik yang jelas di layar sentuh, mouse, maupun gamepad.",
+      "capabilities": [
+        "Desain menu dan HUD",
+        "Tata letak untuk ponsel, desktop, dan gamepad",
+        "Umpan balik pemain dan transisi"
+      ],
+      "deliverables": [
+        "Antarmuka yang dibangun di Roblox Studio",
+        "Peta alur layar",
+        "Komponen UI yang bisa dipakai ulang"
+      ]
+    },
+    "lead": "Tiga jenis pekerjaan yang dirancang agar saling pas. Mulai dari satu atau gabungkan.",
+    "capabilities": "Yang bisa kami kerjakan",
+    "deliverables": "Yang Anda terima",
+    "scopeNote": "Cakupan dan hasil kerja disepakati untuk tiap proyek sebelum pengerjaan dimulai.",
+    "cta": "Bahas layanan ini",
+    "others": "Layanan lain"
   },
   "work": {
     "title": "Karya pilihan",
-    "lead": "Belum ada yang dipublikasikan di sini. Ruang ini akan diisi proyek nyata setelah bisa ditampilkan.",
-    "games": "Pengalaman game",
-    "worlds": "Dunia",
-    "systems": "Sistem",
-    "empty": "Sedang disiapkan"
+    "lead": "Belum ada proyek nyata yang dipublikasikan. Entri di bawah adalah contoh tampilan.",
+    "sample": "Contoh, bukan proyek nyata",
+    "sampleNote": "Halaman ini contoh tata letak. Isinya bukan karya yang sudah dikerjakan.",
+    "drawing": "Gambar ilustrasi, bukan tangkapan layar.",
+    "status": "Status",
+    "published": "Dipublikasikan",
+    "scope": "Bidang pekerjaan",
+    "about": "Tentang proyek ini",
+    "pager": "Proyek lain",
+    "previous": "Sebelumnya",
+    "next": "Berikutnya",
+    "all": "Lihat semua karya",
+    "none": "Belum ada proyek yang dipublikasikan.",
+    "items": {
+      "games": {
+        "title": "Contoh pengalaman game",
+        "summary": "Tempat sebuah game utuh akan ditampilkan.",
+        "body": "Entri nyata akan menjelaskan ide, alur pemain, apa yang dibangun, dan pelajarannya."
+      },
+      "worlds": {
+        "title": "Contoh dunia",
+        "summary": "Tempat peta atau lingkungan akan ditampilkan.",
+        "body": "Entri nyata akan menunjukkan tata letak, suasana, dan cara pemain menjelajahinya."
+      },
+      "systems": {
+        "title": "Contoh sistem",
+        "summary": "Tempat sistem permainan akan ditampilkan.",
+        "body": "Entri nyata akan menjelaskan masalahnya, perilaku sistem, dan cara mengujinya."
+      }
+    }
   },
   "contact": {
     "title": "Punya ide game?",

@@ -2,17 +2,14 @@ import { ButtonLink, Container, Section } from "@repo/ui";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
-import { layers } from "@/components/hero/geometry";
+import { ContactCta } from "@/components/contact-cta";
 import { HeroVisual } from "@/components/hero/hero-visual";
-import { IsoAssembly } from "@/components/hero/iso";
-import { SiteHeader } from "@/components/site-header";
-import { contactHref, sectionIds } from "@/config/site";
+import { ProjectPreview } from "@/components/project-preview";
+import { ServiceList } from "@/components/service-list";
+import { projects } from "@/content/projects";
+import { Link } from "@/i18n/navigation";
 
-const workSlots = [
-  { key: "games", span: "md:col-span-7", height: "min-h-80" },
-  { key: "worlds", span: "md:col-span-5 md:mt-24", height: "min-h-64" },
-  { key: "systems", span: "md:col-span-8 md:col-start-3", height: "min-h-56" },
-] as const;
+const workSpans = ["md:col-span-7", "md:col-span-5 md:mt-24", "md:col-span-8 md:col-start-3"];
 
 export default function Page({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
@@ -21,12 +18,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-sheet focus:p-3">
-        {t("nav.skip")}
-      </a>
-      <SiteHeader />
-      <main id="main">
-        <div id="top" className="overflow-hidden">
+        <div className="overflow-hidden">
           <Container className="ui-grid items-center py-10 lg:min-h-[calc(100svh-4rem)]">
             <div className="col-span-4 md:col-span-12 lg:col-span-7">
               <h1 className="ui-display">{t("hero.title")}</h1>
@@ -58,15 +50,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
         <Section id="services" aria-labelledby="services-title">
           <Container>
             <h2 id="services-title" className="ui-title max-w-[16ch]">{t("services.title")}</h2>
-            <ul className="mt-14 border-t-2 border-ink">
-              {layers.map((layer) => (
-                <li key={layer} className="ui-grid items-center border-b border-line py-8">
-                  <IsoAssembly focus={layer} spread={0.7} className="col-span-1 h-28 w-full md:col-span-2 md:h-40" />
-                  <h3 className="ui-heading col-span-3 md:col-span-4">{t(`services.${layer}.title`)}</h3>
-                  <p className="ui-muted col-span-4 md:col-span-5 md:col-start-8">{t(`services.${layer}.body`)}</p>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-14"><ServiceList /></div>
           </Container>
         </Section>
 
@@ -75,48 +59,15 @@ export default function Page({ params }: PageProps<"/[locale]">) {
             <h2 id="work-title" className="ui-title">{t("work.title")}</h2>
             <p className="ui-lead mt-5 text-line">{t("work.lead")}</p>
             <ul className="ui-grid mt-14">
-              {workSlots.map(({ key, span, height }) => (
-                <li key={key} className={`col-span-4 flex flex-col justify-end border border-dashed border-slate p-6 ${span} ${height}`}>
-                  <h3 className="ui-heading">{t(`work.${key}`)}</h3>
-                  <p className="mt-2 text-line">{t("work.empty")}</p>
-                </li>
+              {projects.map((project, i) => (
+                <ProjectPreview key={project.slug} project={project} className={`col-span-4 ${workSpans[i % workSpans.length]}`} />
               ))}
             </ul>
+            <Link href="/work" className="ui-button ui-button-secondary mt-10">{t("work.all")}</Link>
           </Container>
         </Section>
 
-        <Section id="contact" aria-labelledby="contact-title" className="bg-cobalt text-white">
-          <Container>
-            <h2 id="contact-title" className="ui-display max-w-[14ch]">{t("contact.title")}</h2>
-            <p className="ui-lead mt-8">{t("contact.lead")}</p>
-            {contactHref ? (
-              <ButtonLink href={contactHref} variant="secondary" className="mt-8">{t("contact.action")}</ButtonLink>
-            ) : (
-              <p className="mt-8 inline-block border-l-4 border-signal pl-4 font-semibold">{t("contact.pending")}</p>
-            )}
-          </Container>
-        </Section>
-      </main>
-
-      <footer className="ui-footer">
-        <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="ui-title">MechaLab</p>
-            <p className="mt-3 text-line">{t("footer.line")}</p>
-          </div>
-          <nav aria-label={t("footer.label")}>
-            <ul className="flex flex-wrap gap-x-7">
-              {sectionIds.map((id) => (
-                <li key={id}><a href={`#${id}`} className="ui-navlink">{t(`nav.${id}`)}</a></li>
-              ))}
-              <li><a href="#top" className="ui-navlink">{t("footer.top")}</a></li>
-            </ul>
-          </nav>
-        </Container>
-        <Container className="pb-8 text-sm text-line">
-          <p>{t("footer.trademark")}</p>
-        </Container>
-      </footer>
+        <ContactCta />
     </>
   );
 }

@@ -34,24 +34,85 @@
     "title": "Three layers make a game work",
     "world": {
       "title": "World building",
-      "body": "Maps, environments and level layouts that guide players and stay light enough for phones."
+      "body": "Maps, environments and level layouts that guide players and stay light enough for phones.",
+      "capabilities": [
+        "Map and level layout",
+        "Terrain and environment building",
+        "Performance-minded part and lighting setup"
+      ],
+      "deliverables": [
+        "Playable place file",
+        "Organised model hierarchy",
+        "Notes on layout and editing"
+      ]
     },
     "systems": {
       "title": "Gameplay systems",
-      "body": "Luau scripting for core loops, progression and multiplayer logic, with the server in charge."
+      "body": "Luau scripting for core loops, progression and multiplayer logic, with the server in charge.",
+      "capabilities": [
+        "Core game loop scripting",
+        "Progression and saving",
+        "Server-authoritative multiplayer logic"
+      ],
+      "deliverables": [
+        "Luau source in your project",
+        "Setup and configuration notes",
+        "Test checklist for the loop"
+      ]
     },
     "interface": {
       "title": "Game interface",
-      "body": "Menus, HUDs and feedback that read clearly on touch screens, mouse and gamepad."
-    }
+      "body": "Menus, HUDs and feedback that read clearly on touch screens, mouse and gamepad.",
+      "capabilities": [
+        "Menu and HUD design",
+        "Layouts for phone, desktop and gamepad",
+        "Player feedback and transitions"
+      ],
+      "deliverables": [
+        "Interface built in Roblox Studio",
+        "Screen flow map",
+        "Reusable UI components"
+      ]
+    },
+    "lead": "Three kinds of work, designed to fit together. Start with one or combine them.",
+    "capabilities": "What we can do",
+    "deliverables": "What you receive",
+    "scopeNote": "Exact scope and deliverables are agreed for each project before work begins.",
+    "cta": "Discuss this service",
+    "others": "Other services"
   },
   "work": {
     "title": "Selected work",
-    "lead": "Nothing is published here yet. These spaces will hold real projects once they can be shown.",
-    "games": "Game experiences",
-    "worlds": "Worlds",
-    "systems": "Systems",
-    "empty": "In preparation"
+    "lead": "No real projects are published yet. The entries below are samples that show how they will appear.",
+    "sample": "Sample, not a real project",
+    "sampleNote": "This page is a layout sample. It does not describe completed work.",
+    "drawing": "Illustrative drawing, not a screenshot.",
+    "status": "Status",
+    "published": "Published",
+    "scope": "Areas of work",
+    "about": "About this project",
+    "pager": "More projects",
+    "previous": "Previous",
+    "next": "Next",
+    "all": "View all work",
+    "none": "No projects have been published yet.",
+    "items": {
+      "games": {
+        "title": "Game experience sample",
+        "summary": "Where a complete game will be presented.",
+        "body": "A real entry will explain the idea, the player loop, what was built and what was learned."
+      },
+      "worlds": {
+        "title": "World sample",
+        "summary": "Where a map or environment will be presented.",
+        "body": "A real entry will show the layout, the atmosphere and how players move through it."
+      },
+      "systems": {
+        "title": "System sample",
+        "summary": "Where a gameplay system will be presented.",
+        "body": "A real entry will explain the problem, how the system behaves and how it was tested."
+      }
+    }
   },
   "contact": {
     "title": "Have a game in mind?",

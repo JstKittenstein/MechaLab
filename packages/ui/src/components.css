@@ -21,7 +21,7 @@
   .ui-button-primary { background: var(--action); color: var(--action-text); }
   .ui-button-primary:hover { background: var(--action-hover); }
   .ui-button-secondary { border-color: currentColor; }
-  .ui-button-secondary:hover { background: var(--text); border-color: var(--text); color: var(--surface); }
+  .ui-button-secondary:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
   .ui-button-quiet { padding-inline: 0; text-decoration: underline; text-underline-offset: 0.3em; }
   .ui-button:disabled { opacity: 0.5; cursor: not-allowed; }
 

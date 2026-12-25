@@ -3,20 +3,21 @@
 import { ButtonLink, Container } from "@repo/ui";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { sectionIds } from "@/config/site";
-import { Link } from "@/i18n/navigation";
+import { sections } from "@/config/site";
+import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 export function SiteHeader() {
   const t = useTranslations("nav");
   const locale = useLocale();
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const close = () => setOpen(false);
 
   return (
     <header className="ui-header" onKeyDown={(e) => e.key === "Escape" && close()}>
       <Container className="flex flex-wrap items-center justify-between gap-x-6 py-2">
-        <a href="#top" className="ui-navlink text-xl font-extrabold [font-stretch:120%]">MechaLab</a>
+        <Link href="/" className="ui-navlink text-xl font-extrabold [font-stretch:120%]" onClick={close}>MechaLab</Link>
         <button
           type="button"
           className="ui-navlink md:hidden"
@@ -32,8 +33,17 @@ export function SiteHeader() {
         >
           <nav aria-label={t("label")}>
             <ul className="flex flex-col md:flex-row md:gap-7">
-              {sectionIds.map((id) => (
-                <li key={id}><a href={`#${id}`} className="ui-navlink" onClick={close}>{t(id)}</a></li>
+              {sections.map(({ id, href }) => (
+                <li key={id}>
+                  <Link
+                    href={href}
+                    onClick={close}
+                    aria-current={pathname.startsWith(href) ? "page" : undefined}
+                    className="ui-navlink aria-[current]:underline aria-[current]:decoration-[3px]"
+                  >
+                    {t(id)}
+                  </Link>
+                </li>
               ))}
             </ul>
           </nav>
@@ -41,7 +51,7 @@ export function SiteHeader() {
             {routing.locales.map((l) => (
               <li key={l}>
                 <Link
-                  href="/"
+                  href={pathname}
                   locale={l}
                   hrefLang={l}
                   lang={l}

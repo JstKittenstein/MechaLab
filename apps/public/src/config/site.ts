@@ -4,4 +4,8 @@
  */
 export const contactHref: string | null = null;
 
-export const sectionIds = ["studio", "services", "work"] as const;
+export const sections = [
+  { id: "studio", href: "/#studio" },
+  { id: "services", href: "/services" },
+  { id: "work", href: "/work" },
+] as const;
