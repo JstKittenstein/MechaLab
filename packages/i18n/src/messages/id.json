@@ -5,14 +5,15 @@
   },
   "nav": {
     "label": "Utama",
-    "studio": "Studio",
     "services": "Layanan",
     "work": "Karya",
     "cta": "Mulai proyek",
     "menu": "Menu",
     "close": "Tutup",
     "language": "Bahasa",
-    "skip": "Lewati ke konten"
+    "skip": "Lewati ke konten",
+    "about": "Tentang",
+    "contact": "Kontak"
   },
   "hero": {
     "title": "Game Roblox, dirakit bagian demi bagian.",
@@ -28,7 +29,8 @@
   "studio": {
     "title": "Studio kecil yang memperlakukan game seperti mekanisme.",
     "lead": "Setiap bagian punya tugas, dan setiap bagian harus pas dengan yang lain.",
-    "body": "Peta yang indah tidak menolong alur permainan yang rusak, dan skrip yang rapi percuma di balik menu yang membingungkan. Kami merencanakan ketiga lapisan bersama sejak awal."
+    "body": "Peta yang indah tidak menolong alur permainan yang rusak, dan skrip yang rapi percuma di balik menu yang membingungkan. Kami merencanakan ketiga lapisan bersama sejak awal.",
+    "more": "Tentang MechaLab"
   },
   "services": {
     "title": "Tiga lapisan membuat game berjalan",
@@ -117,13 +119,89 @@
   "contact": {
     "title": "Punya ide game?",
     "lead": "Catat idenya, untuk siapa, dan kapan Anda berharap merilisnya. Itu sudah cukup untuk memulai obrolan.",
-    "action": "Hubungi MechaLab",
-    "pending": "Saluran kontak kami belum dibuka."
+    "action": "Buka halaman kontak",
+    "pending": "Email dan media sosial belum dibuka.",
+    "pageTitle": "Ceritakan game Anda",
+    "direct": "Cara lain menghubungi"
   },
   "footer": {
     "label": "Kaki halaman",
     "line": "Studio pengembangan game Roblox independen.",
     "top": "Kembali ke atas",
     "trademark": "MechaLab adalah studio independen dan tidak berafiliasi dengan Roblox Corporation."
+  },
+  "form": {
+    "name": "Nama",
+    "email": "Email",
+    "service": "Jenis proyek",
+    "choose": "Pilih satu",
+    "other": "Lainnya",
+    "message": "Deskripsi proyek",
+    "hint": "Idenya, untuk siapa, dan kapan Anda berharap merilisnya. Maksimal 5.000 karakter.",
+    "send": "Kirim pertanyaan",
+    "sending": "Mengirim…",
+    "offline": "Pertanyaan daring belum dibuka. Formulir bisa diisi, tetapi tidak akan terkirim.",
+    "errors": {
+      "required": "Isi kolom ini.",
+      "email": "Masukkan alamat email seperti nama@contoh.com.",
+      "long": "Terlalu panjang. Persingkat isinya."
+    },
+    "result": {
+      "sent": "Pertanyaan diterima. Kami akan membalas lewat email.",
+      "failed": "Pertanyaan belum terkirim. Periksa koneksi lalu coba lagi. Tulisan Anda masih ada.",
+      "not_connected": "Tidak terkirim. Pertanyaan daring belum dibuka. Simpan salinan tulisan Anda."
+    }
+  },
+  "about": {
+    "title": "Tentang MechaLab",
+    "lead": "Studio independen untuk game Roblox, tempat dunia, sistem, dan antarmuka direncanakan sebagai satu mekanisme.",
+    "developerTitle": "Pengembang",
+    "developer": "MechaLab dijalankan sebagai usaha pengembangan Roblox independen. Anda membahas game Anda langsung dengan orang yang membangunnya.",
+    "developerNote": "Profil bernama dan latar belakang belum dipublikasikan.",
+    "philosophyTitle": "Prinsip kerja",
+    "approachTitle": "Alur sebuah proyek",
+    "skillsTitle": "Keahlian dan kemampuan",
+    "principles": [
+      {
+        "title": "Bagian yang saling pas",
+        "body": "Peta, skrip, dan menu diputuskan bersama, sehingga tidak ada yang perlu mengakali yang lain."
+      },
+      {
+        "title": "Server yang menentukan",
+        "body": "Semua yang memengaruhi keadilan atau progres diperiksa di server, bukan dipercaya dari perangkat pemain."
+      },
+      {
+        "title": "Ponsel diperhitungkan",
+        "body": "Tata letak dan performa direncanakan untuk layar kecil dan perangkat sederhana sejak awal."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Membahas ide",
+        "body": "Tujuan, audiens, cakupan, dan waktu."
+      },
+      {
+        "title": "Menyepakati penawaran tertulis",
+        "body": "Apa yang dibangun, biayanya, dan apa yang Anda terima."
+      },
+      {
+        "title": "Membangun per tahap",
+        "body": "Pekerjaan dibagi menjadi tahap yang bisa Anda tinjau."
+      },
+      {
+        "title": "Serah terima",
+        "body": "File akhir dan catatan, setelah pekerjaan yang disepakati selesai."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "lead": "Alamatnya mungkin salah, atau halamannya sudah dipindahkan.",
+    "home": "Kembali ke beranda"
+  },
+  "error": {
+    "title": "Halaman ini gagal dimuat",
+    "lead": "Coba muat ulang.",
+    "retry": "Coba lagi"
   }
 }

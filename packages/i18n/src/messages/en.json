@@ -5,14 +5,15 @@
   },
   "nav": {
     "label": "Main",
-    "studio": "Studio",
     "services": "Services",
     "work": "Work",
     "cta": "Start a project",
     "menu": "Menu",
     "close": "Close",
     "language": "Language",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "about": "About",
+    "contact": "Contact"
   },
   "hero": {
     "title": "Roblox games, built part by part.",
@@ -28,7 +29,8 @@
   "studio": {
     "title": "A small studio that treats a game like a mechanism.",
     "lead": "Every part has a job, and every part has to fit the others.",
-    "body": "A good-looking map cannot rescue a loop that breaks, and solid scripting is wasted behind a confusing menu. We plan the three layers together from the start."
+    "body": "A good-looking map cannot rescue a loop that breaks, and solid scripting is wasted behind a confusing menu. We plan the three layers together from the start.",
+    "more": "About MechaLab"
   },
   "services": {
     "title": "Three layers make a game work",
@@ -117,13 +119,89 @@
   "contact": {
     "title": "Have a game in mind?",
     "lead": "Note down the idea, who it is for and when you hope to launch. That is enough to start a conversation.",
-    "action": "Contact MechaLab",
-    "pending": "Our contact channel is not open yet."
+    "action": "Go to contact page",
+    "pending": "Email and social links are not open yet.",
+    "pageTitle": "Tell us about your game",
+    "direct": "Other ways to reach us"
   },
   "footer": {
     "label": "Footer",
     "line": "Independent Roblox game development studio.",
     "top": "Back to top",
     "trademark": "MechaLab is an independent studio and is not affiliated with Roblox Corporation."
+  },
+  "form": {
+    "name": "Name",
+    "email": "Email",
+    "service": "Type of project",
+    "choose": "Choose one",
+    "other": "Something else",
+    "message": "Project description",
+    "hint": "The idea, who it is for and when you hope to launch. Up to 5,000 characters.",
+    "send": "Send inquiry",
+    "sending": "Sending…",
+    "offline": "Online inquiries are not open yet. You can fill in the form, but it will not be sent.",
+    "errors": {
+      "required": "Fill in this field.",
+      "email": "Enter an email address like name@example.com.",
+      "long": "This is too long. Shorten it."
+    },
+    "result": {
+      "sent": "Inquiry received. We will reply by email.",
+      "failed": "Your inquiry was not sent. Check your connection and try again. Your text is still here.",
+      "not_connected": "Not sent. Online inquiries are not open yet. Keep a copy of your text."
+    }
+  },
+  "about": {
+    "title": "About MechaLab",
+    "lead": "An independent studio for Roblox games, where the world, the systems and the interface are planned as one mechanism.",
+    "developerTitle": "The developer",
+    "developer": "MechaLab is run as an independent Roblox development practice. You discuss your game with the person who builds it.",
+    "developerNote": "A named profile and background have not been published yet.",
+    "philosophyTitle": "What guides the work",
+    "approachTitle": "How a project runs",
+    "skillsTitle": "Skills and capabilities",
+    "principles": [
+      {
+        "title": "Parts that fit",
+        "body": "Maps, scripts and menus are decided together, so none of them has to work around another."
+      },
+      {
+        "title": "The server decides",
+        "body": "Anything that affects fairness or progress is checked on the server, not trusted from the player's device."
+      },
+      {
+        "title": "Phones count",
+        "body": "Layouts and performance are planned for small screens and modest hardware from the start."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Talk about the idea",
+        "body": "Goals, audience, scope and timing."
+      },
+      {
+        "title": "Agree on a written offer",
+        "body": "What will be built, what it costs and what you receive."
+      },
+      {
+        "title": "Build in milestones",
+        "body": "Work is split into stages you can review."
+      },
+      {
+        "title": "Hand over",
+        "body": "Final files and notes, once the agreed work is complete."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "lead": "The address may be wrong, or the page has moved.",
+    "home": "Back to home"
+  },
+  "error": {
+    "title": "This page could not load",
+    "lead": "Try loading it again.",
+    "retry": "Try again"
   }
 }

@@ -30,6 +30,7 @@
   textarea.ui-input { min-height: 8rem; resize: vertical; }
   .ui-input[aria-invalid="true"] { border: 2px solid #b3261e; }
   .ui-hint { font-weight: 400; font-size: 0.875rem; color: var(--text-muted); }
+  .ui-error { font-weight: 600; font-size: 0.875rem; color: #a11d15; }
 
   .ui-header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--rule); }
   .ui-navlink { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 550; text-underline-offset: 0.4em; }
