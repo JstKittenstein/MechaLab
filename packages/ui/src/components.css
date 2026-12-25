@@ -1,0 +1,42 @@
+/*
+ * Interaction conventions:
+ * - Actions are cobalt; hover darkens, never moves layout.
+ * - Focus is always a 3px outline in the current text colour.
+ * - Targets are at least 44px tall.
+ * - Motion answers an action and respects prefers-reduced-motion.
+ */
+@layer components {
+  .ui-container { width: 100%; max-width: var(--container-page); margin-inline: auto; padding-inline: var(--gutter); }
+  .ui-section { padding-block: var(--section-space); }
+  .ui-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1rem; row-gap: 2rem; }
+  @media (min-width: 48rem) { .ui-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; } }
+
+  .ui-display { font-size: var(--text-display); line-height: 0.95; font-weight: 800; font-stretch: 118%; letter-spacing: -0.025em; text-wrap: balance; }
+  .ui-title { font-size: var(--text-title); line-height: 1.02; font-weight: 750; font-stretch: 112%; letter-spacing: -0.02em; text-wrap: balance; }
+  .ui-heading { font-size: var(--text-heading); line-height: 1.15; font-weight: 700; font-stretch: 108%; }
+  .ui-lead { font-size: var(--text-lead); line-height: 1.5; max-width: 34em; }
+  .ui-muted { color: var(--text-muted); }
+
+  .ui-button { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; padding: 0.625rem 1.25rem; border: 2px solid transparent; border-radius: var(--radius-control); font-weight: 650; line-height: 1.2; text-align: center; transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease); }
+  .ui-button-primary { background: var(--action); color: var(--action-text); }
+  .ui-button-primary:hover { background: var(--action-hover); }
+  .ui-button-secondary { border-color: currentColor; }
+  .ui-button-secondary:hover { background: var(--text); border-color: var(--text); color: var(--surface); }
+  .ui-button-quiet { padding-inline: 0; text-decoration: underline; text-underline-offset: 0.3em; }
+  .ui-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .ui-field { display: grid; gap: 0.375rem; font-weight: 600; }
+  .ui-input { width: 100%; min-height: 2.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--color-slate); border-radius: var(--radius-control); background: var(--surface-raised); color: var(--text); font-weight: 400; }
+  textarea.ui-input { min-height: 8rem; resize: vertical; }
+  .ui-input[aria-invalid="true"] { border: 2px solid #b3261e; }
+  .ui-hint { font-weight: 400; font-size: 0.875rem; color: var(--text-muted); }
+
+  .ui-header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--rule); }
+  .ui-navlink { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 550; text-underline-offset: 0.4em; }
+  .ui-navlink:hover { text-decoration: underline; }
+  .ui-footer { background: var(--color-ink); color: var(--color-paper); }
+}
+
+@layer base {
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+}

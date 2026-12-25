@@ -1,1 +1,68 @@
-{ "home": { "title": "Jasa pengembangan Roblox", "status": "Situs sedang dibangun." } }
+{
+  "meta": {
+    "title": "MechaLab, studio pengembangan game Roblox",
+    "description": "MechaLab adalah studio independen yang membangun dunia, sistem permainan, dan antarmuka Roblox."
+  },
+  "nav": {
+    "label": "Utama",
+    "studio": "Studio",
+    "services": "Layanan",
+    "work": "Karya",
+    "cta": "Mulai proyek",
+    "menu": "Menu",
+    "close": "Tutup",
+    "language": "Bahasa",
+    "skip": "Lewati ke konten"
+  },
+  "hero": {
+    "title": "Game Roblox, dirakit bagian demi bagian.",
+    "lead": "MechaLab adalah studio pengembangan game independen. Kami merancang dunia, membangun sistem, dan membentuk antarmuka sebagai satu mesin utuh.",
+    "secondary": "Lihat yang kami buat",
+    "legend": "Sorot satu lapisan game"
+  },
+  "layers": {
+    "world": "Dunia",
+    "systems": "Sistem",
+    "interface": "Antarmuka"
+  },
+  "studio": {
+    "title": "Studio kecil yang memperlakukan game seperti mekanisme.",
+    "lead": "Setiap bagian punya tugas, dan setiap bagian harus pas dengan yang lain.",
+    "body": "Peta yang indah tidak menolong alur permainan yang rusak, dan skrip yang rapi percuma di balik menu yang membingungkan. Kami merencanakan ketiga lapisan bersama sejak awal."
+  },
+  "services": {
+    "title": "Tiga lapisan membuat game berjalan",
+    "world": {
+      "title": "Pembuatan dunia",
+      "body": "Peta, lingkungan, dan tata level yang memandu pemain dan tetap ringan di ponsel."
+    },
+    "systems": {
+      "title": "Sistem permainan",
+      "body": "Skrip Luau untuk alur inti, progres, dan logika multipemain, dengan server sebagai penentu."
+    },
+    "interface": {
+      "title": "Antarmuka game",
+      "body": "Menu, HUD, dan umpan balik yang jelas di layar sentuh, mouse, maupun gamepad."
+    }
+  },
+  "work": {
+    "title": "Karya pilihan",
+    "lead": "Belum ada yang dipublikasikan di sini. Ruang ini akan diisi proyek nyata setelah bisa ditampilkan.",
+    "games": "Pengalaman game",
+    "worlds": "Dunia",
+    "systems": "Sistem",
+    "empty": "Sedang disiapkan"
+  },
+  "contact": {
+    "title": "Punya ide game?",
+    "lead": "Catat idenya, untuk siapa, dan kapan Anda berharap merilisnya. Itu sudah cukup untuk memulai obrolan.",
+    "action": "Hubungi MechaLab",
+    "pending": "Saluran kontak kami belum dibuka."
+  },
+  "footer": {
+    "label": "Kaki halaman",
+    "line": "Studio pengembangan game Roblox independen.",
+    "top": "Kembali ke atas",
+    "trademark": "MechaLab adalah studio independen dan tidak berafiliasi dengan Roblox Corporation."
+  }
+}

@@ -1,2 +1,15 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
 @import "@repo/ui/theme.css";
+@import "@repo/ui/components.css";
+@source "../../../../../packages/ui/src";
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--surface); color: var(--text); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0ms !important; }
+}

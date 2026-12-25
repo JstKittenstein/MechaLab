@@ -1,1 +1,68 @@
-{ "home": { "title": "Roblox development services", "status": "Site under construction." } }
+{
+  "meta": {
+    "title": "MechaLab, a Roblox game development studio",
+    "description": "MechaLab is an independent studio building Roblox worlds, game systems and interfaces."
+  },
+  "nav": {
+    "label": "Main",
+    "studio": "Studio",
+    "services": "Services",
+    "work": "Work",
+    "cta": "Start a project",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "title": "Roblox games, built part by part.",
+    "lead": "MechaLab is an independent game development studio. We design the world, engineer the systems and shape the interface as one machine.",
+    "secondary": "See what we build",
+    "legend": "Highlight a layer of the game"
+  },
+  "layers": {
+    "world": "World",
+    "systems": "Systems",
+    "interface": "Interface"
+  },
+  "studio": {
+    "title": "A small studio that treats a game like a mechanism.",
+    "lead": "Every part has a job, and every part has to fit the others.",
+    "body": "A good-looking map cannot rescue a loop that breaks, and solid scripting is wasted behind a confusing menu. We plan the three layers together from the start."
+  },
+  "services": {
+    "title": "Three layers make a game work",
+    "world": {
+      "title": "World building",
+      "body": "Maps, environments and level layouts that guide players and stay light enough for phones."
+    },
+    "systems": {
+      "title": "Gameplay systems",
+      "body": "Luau scripting for core loops, progression and multiplayer logic, with the server in charge."
+    },
+    "interface": {
+      "title": "Game interface",
+      "body": "Menus, HUDs and feedback that read clearly on touch screens, mouse and gamepad."
+    }
+  },
+  "work": {
+    "title": "Selected work",
+    "lead": "Nothing is published here yet. These spaces will hold real projects once they can be shown.",
+    "games": "Game experiences",
+    "worlds": "Worlds",
+    "systems": "Systems",
+    "empty": "In preparation"
+  },
+  "contact": {
+    "title": "Have a game in mind?",
+    "lead": "Note down the idea, who it is for and when you hope to launch. That is enough to start a conversation.",
+    "action": "Contact MechaLab",
+    "pending": "Our contact channel is not open yet."
+  },
+  "footer": {
+    "label": "Footer",
+    "line": "Independent Roblox game development studio.",
+    "top": "Back to top",
+    "trademark": "MechaLab is an independent studio and is not affiliated with Roblox Corporation."
+  }
+}

@@ -1,5 +1,5 @@
 { "name": "@repo/ui", "private": true, "version": "0.0.0", "type": "module",
-  "exports": { "./theme.css": "./src/theme.css" },
-  "scripts": {},
-  "dependencies": {  },
-  "devDependencies": { "@repo/config": "workspace:*", "typescript": "~5.9.3", "@types/node": "^22.0.0" } }
+  "exports": { ".": "./src/index.ts", "./theme.css": "./src/theme.css", "./components.css": "./src/components.css" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "peerDependencies": { "react": "~19.3.0" },
+  "devDependencies": { "@repo/config": "workspace:*", "typescript": "~5.9.3", "@types/node": "^22.0.0", "@types/react": "^19.3.0", "react": "~19.3.0" } }

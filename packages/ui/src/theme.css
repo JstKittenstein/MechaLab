@@ -1,3 +1,43 @@
+/*
+ * MechaLab design tokens.
+ * Breakpoints are Tailwind defaults: sm 40rem, md 48rem, lg 64rem, xl 80rem.
+ */
 @theme {
-  /* Shared design tokens. Set in the design phase. */
+  /* Palette */
+  --color-paper: #e9ebe7;
+  --color-sheet: #f6f7f4;
+  --color-ink: #12151a;
+  --color-slate: #4d535e;
+  --color-line: #bfc3bd;
+  --color-cobalt: #2436d9;
+  --color-cobalt-deep: #1a279f;
+  --color-signal: #f5c518;
+
+  /* One family: wide cut for display, normal width for text */
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 5.4vw, 5.25rem);
+  --text-title: clamp(2rem, 4.4vw, 3.75rem);
+  --text-heading: clamp(1.4rem, 2.2vw, 2rem);
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+
+  --container-page: 80rem;
+}
+
+/* Semantic tokens: components use these, not raw palette names */
+:root {
+  --surface: var(--color-paper);
+  --surface-raised: var(--color-sheet);
+  --text: var(--color-ink);
+  --text-muted: var(--color-slate);
+  --rule: var(--color-line);
+  --action: var(--color-cobalt);
+  --action-hover: var(--color-cobalt-deep);
+  --action-text: #fff;
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --section-space: clamp(4.5rem, 10vw, 9rem);
+  --radius-control: 2px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 180ms;
 }
