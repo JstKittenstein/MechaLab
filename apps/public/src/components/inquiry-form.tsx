@@ -57,7 +57,7 @@ export function InquiryForm() {
         <option value="other">{t("form.other")}</option>
       </Select>
       <TextArea id="message" name="message" label={t("form.message")} hint={t("form.hint")} required maxLength={limits.message} error={error("message")} />
-      <Button type="submit" disabled={!ready || state === "loading"} className="justify-self-start">
+      <Button type="submit" disabled={!ready || state === "loading"} aria-busy={state === "loading"} className="justify-self-start">
         {state === "loading" ? t("form.sending") : t("form.send")}
       </Button>
       <div role="status" aria-live="polite">

@@ -2,7 +2,7 @@
 
 import { Container } from "@repo/ui";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { sections } from "@/config/site";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -10,26 +10,34 @@ import { routing } from "@/i18n/routing";
 export function SiteHeader() {
   const t = useTranslations("nav");
   const locale = useLocale();
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const close = () => setOpen(false);
+  // Tied to the path, so back/forward navigation also closes the menu.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const toggle = useRef<HTMLButtonElement>(null);
+  const close = () => setOpenOn(null);
 
   return (
-    <header className="ui-header" onKeyDown={(e) => e.key === "Escape" && close()}>
+    <header className="ui-header" onKeyDown={(e) => {
+      if (e.key !== "Escape" || !open) return;
+      close();
+      toggle.current?.focus();
+    }}>
       <Container className="flex flex-wrap items-center justify-between gap-x-6 py-2">
         <Link href="/" className="ui-navlink text-xl font-extrabold [font-stretch:120%]" onClick={close}>MechaLab</Link>
         <button
+          ref={toggle}
           type="button"
           className="ui-navlink md:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpenOn(open ? null : pathname)}
         >
           {open ? t("close") : t("menu")}
         </button>
         <div
           id="site-menu"
-          className={`${open ? "flex" : "hidden"} w-full flex-col items-start gap-2 pb-3 md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:pb-0`}
+          className={`${open ? "ui-menu-open flex max-h-[calc(100svh-4rem)] overflow-y-auto md:max-h-none md:overflow-visible" : "hidden"} w-full flex-col items-start gap-2 pb-3 md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:pb-0`}
         >
           <nav aria-label={t("label")}>
             <ul className="flex flex-col md:flex-row md:gap-7">

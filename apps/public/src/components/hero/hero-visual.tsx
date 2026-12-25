@@ -20,15 +20,24 @@ export function HeroVisual({ legend, labels }: Props) {
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cancelled = false;
-    import("./scene")
-      .then(({ createScene }) => {
-        if (cancelled || !host.current) return;
-        scene.current = createScene(host.current);
-        setLive(true);
-      })
-      .catch(() => setLive(false));
+    const fallBack = () => {
+      scene.current?.dispose();
+      scene.current = null;
+      setLive(false);
+    };
+    // Load three.js after the text and buttons are on screen.
+    const timer = window.setTimeout(() => {
+      import("./scene")
+        .then(({ createScene }) => {
+          if (cancelled || !host.current) return;
+          scene.current = createScene(host.current, fallBack);
+          setLive(true);
+        })
+        .catch(() => setLive(false));
+    }, 200);
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
       scene.current?.dispose();
       scene.current = null;
     };
@@ -52,7 +61,7 @@ export function HeroVisual({ legend, labels }: Props) {
             onPointerLeave={() => setHovered(null)}
             className="ui-navlink gap-2 aria-pressed:underline"
           >
-            <span className="size-3.5 border border-ink" style={{ background: layerColor[layer] }} />
+            <span className="ui-swatch size-3.5 border border-ink" style={{ background: layerColor[layer] }} />
             {labels[layer]}
           </button>
         ))}

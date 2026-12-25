@@ -10,20 +10,23 @@ export type AssemblyScene = {
 };
 
 /** Renders only while something is still moving; idle and off-screen cost nothing. */
-export function createScene(host: HTMLElement): AssemblyScene {
+export function createScene(host: HTMLElement, onLost: () => void): AssemblyScene {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.domElement.setAttribute("aria-hidden", "true");
   Object.assign(renderer.domElement.style, { position: "absolute", inset: "0", width: "100%", height: "100%" });
   host.appendChild(renderer.domElement);
+  // GPU reset or memory pressure: hand back to the static drawing.
+  const lost = () => onLost();
+  renderer.domElement.addEventListener("webglcontextlost", lost);
 
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
   camera.position.set(40, 44, 40); // true isometric, same projection as the SVG
   camera.lookAt(0, 4, 0);
-  scene.add(new AmbientLight(0xffffff, 2.1));
-  const sun = new DirectionalLight(0xffffff, 1.4);
-  sun.position.set(3, 8, 5);
+  scene.add(new AmbientLight(0xffffff, 1.8));
+  const sun = new DirectionalLight(0xffffff, 1.8);
+  sun.position.set(6, 9, 2.5);
   scene.add(sun);
 
   const root = new Group();
@@ -109,6 +112,7 @@ export function createScene(host: HTMLElement): AssemblyScene {
       window.removeEventListener("pointermove", onPointer);
       geometries.forEach((g) => g.dispose());
       edge.dispose();
+      renderer.domElement.removeEventListener("webglcontextlost", lost);
       renderer.dispose();
       renderer.domElement.remove();
     },

@@ -36,7 +36,7 @@ export default function Page({ params }: PageProps<"/[locale]/about">) {
           <h2 className="ui-title">{t("philosophyTitle")}</h2>
           <ul className="ui-grid mt-12">
             {about.principles.map((p) => (
-              <li key={p.title} className="col-span-4 border-t-2 border-ink pt-5">
+              <li key={p.title} className="ui-reveal col-span-4 border-t-2 border-ink pt-5">
                 <h3 className="ui-heading">{p.title}</h3>
                 <p className="ui-muted mt-3">{p.body}</p>
               </li>
@@ -49,7 +49,7 @@ export default function Page({ params }: PageProps<"/[locale]/about">) {
           <h2 className="ui-title col-span-4 md:col-span-4">{t("approachTitle")}</h2>
           <ol className="col-span-4 list-decimal pl-6 md:col-span-7 md:col-start-6">
             {about.steps.map((s) => (
-              <li key={s.title} className="border-b border-slate py-5 pl-3">
+              <li key={s.title} className="ui-reveal border-b border-slate py-5 pl-3">
                 <h3 className="ui-heading">{s.title}</h3>
                 <p className="mt-2 text-line">{s.body}</p>
               </li>

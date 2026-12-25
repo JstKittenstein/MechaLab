@@ -39,7 +39,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
 
         <Section id="studio" aria-labelledby="studio-title" className="border-t border-line bg-sheet">
           <Container className="ui-grid">
-            <h2 id="studio-title" className="ui-title col-span-4 md:col-span-6">{t("studio.title")}</h2>
+            <h2 id="studio-title" className="ui-reveal ui-title col-span-4 md:col-span-6">{t("studio.title")}</h2>
             <div className="col-span-4 md:col-span-5 md:col-start-8">
               <p className="ui-lead">{t("studio.lead")}</p>
               <p className="ui-muted mt-5">{t("studio.body")}</p>
@@ -50,14 +50,14 @@ export default function Page({ params }: PageProps<"/[locale]">) {
 
         <Section id="services" aria-labelledby="services-title">
           <Container>
-            <h2 id="services-title" className="ui-title max-w-[16ch]">{t("services.title")}</h2>
+            <h2 id="services-title" className="ui-reveal ui-title max-w-[16ch]">{t("services.title")}</h2>
             <div className="mt-14"><ServiceList /></div>
           </Container>
         </Section>
 
         <Section id="work" aria-labelledby="work-title" className="bg-ink text-paper">
           <Container>
-            <h2 id="work-title" className="ui-title">{t("work.title")}</h2>
+            <h2 id="work-title" className="ui-reveal ui-title">{t("work.title")}</h2>
             <p className="ui-lead mt-5 text-line">{t("work.lead")}</p>
             <ul className="ui-grid mt-14">
               {projects.map((project, i) => (
