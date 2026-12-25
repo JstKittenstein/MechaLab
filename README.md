@@ -9,7 +9,9 @@
 - `supabase/`: migrations
 
 ## Setup
-Node 22+.
+Node 22.13 or later in the 22.x line, with pnpm from `packageManager` (via Corepack).
+
+On Vercel, set `ENABLE_EXPERIMENTAL_COREPACK=1` in each project's environment variables so the pinned pnpm version is used.
 
     corepack enable
     pnpm install

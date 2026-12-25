@@ -4,8 +4,9 @@
   "tasks": {
     "dev": { "cache": false, "persistent": true },
     "build": { "dependsOn": ["^build"], "outputs": [".next/**", "!.next/cache/**"] },
-    "lint": {},
-    "typecheck": {},
-    "test": {}
+    "topo": { "dependsOn": ["^topo"] },
+    "lint": { "dependsOn": ["topo"] },
+    "typecheck": { "dependsOn": ["topo"] },
+    "test": { "dependsOn": ["topo"] }
   }
 }

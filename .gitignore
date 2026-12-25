@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Turbo
+.turbo/
+
+# TypeScript
+*.tsbuildinfo
+
+# Build outputs
+dist/
+coverage/
+
+# Environment variables
+.env*
+!.env.example
+
+# Deployment
+.vercel/
+
+# Operating system
+.DS_Store

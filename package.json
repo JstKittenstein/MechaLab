@@ -2,7 +2,7 @@
   "name": "mecha-platform",
   "private": true,
   "packageManager": "pnpm@10.34.10",
-  "engines": { "node": ">=22" },
+  "engines": { "node": "^22.13.0" },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
