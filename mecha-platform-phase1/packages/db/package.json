@@ -1,5 +1,0 @@
-{ "name": "@repo/db", "private": true, "version": "0.0.0", "type": "module",
-  "exports": { "./browser": "./src/browser.ts", "./server": "./src/server.ts", "./admin": "./src/admin.ts", "./proxy": "./src/proxy.ts", "./env": "./src/env.ts" },
-  "scripts": { "typecheck": "tsc -p tsconfig.json", "test": "vitest run" },
-  "dependencies": { "@supabase/ssr": "^0.12.0", "@supabase/supabase-js": "^2.100.0", "server-only": "^0.0.1" },
-  "devDependencies": { "@repo/config": "workspace:*", "typescript": "~5.9.3", "@types/node": "^22.0.0", "vitest": "^5.0.0", "next": "^16.5.0" } }

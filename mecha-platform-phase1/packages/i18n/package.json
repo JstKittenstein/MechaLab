@@ -1,5 +1,0 @@
-{ "name": "@repo/i18n", "private": true, "version": "0.0.0", "type": "module",
-  "exports": { ".": "./src/index.ts" },
-  "scripts": { "typecheck": "tsc -p tsconfig.json", "test": "vitest run" },
-  "dependencies": {  },
-  "devDependencies": { "@repo/config": "workspace:*", "typescript": "~5.9.3", "@types/node": "^22.0.0", "vitest": "^5.0.0" } }

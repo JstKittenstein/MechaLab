@@ -1,5 +1,0 @@
-{ "name": "@repo/ui", "private": true, "version": "0.0.0", "type": "module",
-  "exports": { "./theme.css": "./src/theme.css" },
-  "scripts": {},
-  "dependencies": {  },
-  "devDependencies": { "@repo/config": "workspace:*", "typescript": "~5.9.3", "@types/node": "^22.0.0" } }
