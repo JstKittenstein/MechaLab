@@ -24,7 +24,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
               <h1 className="ui-display">{t("hero.title")}</h1>
               <p className="ui-lead ui-muted mt-8">{t("hero.lead")}</p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
-                <ButtonLink href="#contact">{t("nav.cta")}</ButtonLink>
+                <Link href="/contact" className="ui-button ui-button-primary">{t("nav.cta")}</Link>
                 <ButtonLink href="#services" variant="quiet">{t("hero.secondary")}</ButtonLink>
               </div>
             </div>
@@ -43,6 +43,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
             <div className="col-span-4 md:col-span-5 md:col-start-8">
               <p className="ui-lead">{t("studio.lead")}</p>
               <p className="ui-muted mt-5">{t("studio.body")}</p>
+              <Link href="/about" className="ui-button ui-button-quiet mt-5">{t("studio.more")}</Link>
             </div>
           </Container>
         </Section>

@@ -1,4 +1,4 @@
-import { ButtonLink, Container, Section } from "@repo/ui";
+import { Container, Section } from "@repo/ui";
 import type { Metadata } from "next";
 import { useMessages, useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -11,7 +11,6 @@ import { services } from "@/content/services";
 import { pageMetadata } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 
-export const dynamicParams = false;
 export const generateStaticParams = () => services.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/services/[slug]">): Promise<Metadata> {
@@ -34,7 +33,7 @@ export default function Page({ params }: PageProps<"/[locale]/services/[slug]">)
   return (
     <>
       <PageIntro title={t(`${layer}.title`)} lead={t(`${layer}.body`)}>
-        <ButtonLink href="#contact" className="mt-8">{t("cta")}</ButtonLink>
+        <Link href={{ pathname: "/contact", query: { service: slug } }} className="ui-button ui-button-primary mt-8">{t("cta")}</Link>
       </PageIntro>
       <div className="border-y border-line bg-sheet">
         <div className="ui-container py-10"><IsoAssembly focus={layer} spread={0.7} className="h-80 w-full md:h-[28rem]" /></div>

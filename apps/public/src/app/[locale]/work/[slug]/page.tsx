@@ -12,7 +12,6 @@ import { services } from "@/content/services";
 import { pageMetadata } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 
-export const dynamicParams = false;
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/work/[slug]">): Promise<Metadata> {
