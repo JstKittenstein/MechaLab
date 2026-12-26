@@ -3,22 +3,39 @@ import {
   LineSegments, Mesh, MeshLambertMaterial, OrthographicCamera, Scene, WebGLRenderer, type BufferGeometry,
 } from "three";
 import { dimColor, type Layer } from "./geometry";
-import { layers, parts, rig, type Pose } from "./machine";
+import { layers, parts, rig } from "./machine";
 
 export type AssemblyScene = {
-  setFocus: (layer: Layer | null) => void;
+  setProgress: (progress: number) => void;
   setPlaying: (playing: boolean) => void;
-  /** 0 = assembled, 1 = exploded. null returns control to the default behaviour. */
-  setExplode: (progress: number | null) => void;
-  /** The layer's pivot group, free for independent animation on top of the rig. */
-  getLayer: (layer: Layer) => Group;
   dispose: () => void;
 };
 
+/** Scroll keyframes: core, world, systems, interface, final assembly. */
+const STOPS = [0, 0.25, 0.5, 0.75, 0.95];
+const KEYS = {
+  worldS: [1, 1.12, 1, 1, 1],
+  sysY: [3.2, 6.6, 6.6, 6, -0.35], sysS: [1, 0.85, 1, 0.75, 1], sysH: [1, 1, 1, 1, 0.15],
+  uiY: [5.6, 11.6, 12.5, 11, 3.7], uiS: [1, 0.85, 0.7, 1.05, 1],
+  camY: [4, 1.8, 7.2, 11, 2], zoom: [1.1, 1.45, 1.45, 1.45, 1.3], turn: [0, -0.2, 0.2, -0.15, 0],
+};
+const sample = (values: number[], p: number) => {
+  let i = 0;
+  while (i < STOPS.length - 2 && p > STOPS[i + 1]!) i++;
+  const t = Math.min(1, Math.max(0, (p - STOPS[i]!) / (STOPS[i + 1]! - STOPS[i]!)));
+  return values[i]! + (values[i + 1]! - values[i]!) * t * t * (3 - 2 * t);
+};
+
 /** Three layers of a game as one machine. Off-screen and hidden tabs cost nothing. */
-export function createScene(host: HTMLElement, onLost: () => void): AssemblyScene {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+export function createScene(
+  host: HTMLElement,
+  onLost: () => void,
+  /** A fixed exploded view instead of the scroll story. */
+  view?: { focus?: Layer },
+): AssemblyScene {
+  const light = window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
+  const renderer = new WebGLRenderer({ antialias: !light, alpha: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, light ? 1.25 : 1.5));
   const canvas = renderer.domElement;
   canvas.setAttribute("aria-hidden", "true");
   Object.assign(canvas.style, { position: "absolute", inset: "0", width: "100%", height: "100%" });
@@ -28,8 +45,8 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
 
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
-  camera.position.set(40, 39.8, 40);
-  camera.lookAt(0, 6.4, 0);
+  camera.position.set(40, 37.4, 40);
+  camera.lookAt(0, 4, 0);
   scene.add(new AmbientLight(0xffffff, 1.5));
   const sun = new DirectionalLight(0xffffff, 2.1);
   sun.position.set(3, 9, 6);
@@ -50,16 +67,6 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
     root.add(anchor);
     return { layer, anchor, pivot, content };
   });
-  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-  const pose = (anchor: Group, layer: Layer, t: number) => {
-    const { pivot, home, exploded }: { pivot: readonly [number, number, number]; home: Pose; exploded: Pose } = rig[layer];
-    const mix = (key: "position" | "rotation", i: 0 | 1 | 2) => lerp(home[key][i], exploded[key][i], t);
-    // Centre the 6x6 footprint on the origin.
-    anchor.position.set(pivot[0] - 3 + mix("position", 0), pivot[1] + mix("position", 1), pivot[2] - 3 + mix("position", 2));
-    anchor.rotation.set(mix("rotation", 0), mix("rotation", 1), mix("rotation", 2));
-    anchor.scale.setScalar(lerp(home.scale, exploded.scale, t));
-  };
-
   const resources: { dispose: () => void }[] = [];
   const keep = <T extends { dispose: () => void }>(r: T) => (resources.push(r), r);
   const edge = keep(new LineBasicMaterial({ color: "#101216" }));
@@ -122,44 +129,49 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
     const dot = add("interface", "#ffc61a", box, boxEdges, root);
     dot.scale.setScalar(0.28);
     dot.position.set(x! - 3, 0, z! - 3);
-    return { dot, offset: i / 3 };
+    return { rail, dot, offset: i / 3 };
   });
 
-  let explode: number | null = null;
-  let spread = 1, turn = 0, targetTurn = 0, frame = 0, visible = true, playing = true;
-  let time = 0, last = 0, intro = 1;
-  let focus: Layer | null = null;
-
-  const targetSpread = () => {
-    if (explode !== null) return explode;
-    if (focus) return 1;
-    const rect = host.getBoundingClientRect();
-    return 0.75 + Math.min(1, Math.max(0, (80 - rect.top) / rect.height)) * 0.25;
-  };
+  let progress = 0, target = 0, turn = 0, pointer = 0, frame = 0, visible = true, playing = true;
+  let time = 0, last = 0;
 
   const draw = (now: number) => {
     frame = 0;
     if (!visible) return;
+    // Mobile renders at about 30 fps.
+    if (light && last && now - last < 30) return invalidate();
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
     last = now;
     if (playing) time += dt;
-    const target = targetSpread();
-    spread += (target - spread) * 0.08;
-    turn += (targetTurn - turn) * 0.06;
-    intro *= 0.93;
-    root.rotation.y = turn + Math.sin(time * 0.25) * 0.09;
-    rigs.forEach(({ anchor, layer }, i) => {
-      pose(anchor, layer, spread);
-      anchor.position.y += Math.sin(time * 1.1 + i * 2) * 0.07 + intro * i * 3;
+    const ease = 1 - Math.exp(-dt * 9);
+    progress += (target - progress) * ease;
+    turn += (pointer - turn) * ease * 0.5;
+    const still = { worldS: 1, sysY: 6.6, sysS: 0.85, sysH: 1, uiY: 11.6, uiS: 0.85, camY: 6.4, zoom: 1.15, turn: Math.sin(time * 0.35) * 0.35 };
+    const at = (key: keyof typeof KEYS) => (view ? still[key] : sample(KEYS[key], progress));
+    root.rotation.y = turn + at("turn") + Math.sin(time * 0.25) * 0.05;
+    const [sysY, sysS, uiY, uiS] = [at("sysY"), at("sysS"), at("uiY"), at("uiS")];
+    const active = view ? view.focus : progress > 0.12 && progress < 0.86 ? layers[Math.min(2, Math.max(0, Math.round(progress * 4) - 1))] : null;
+    rigs.forEach(({ anchor, layer }) => {
+      const [px, , pz] = rig[layer].pivot;
+      const y = layer === "world" ? 0 : layer === "systems" ? sysY : uiY;
+      const scale = layer === "world" ? at("worldS") : layer === "systems" ? sysS : uiS;
+      anchor.position.set(px - 3, y, pz - 3);
+      anchor.scale.set(scale, scale * (layer === "systems" ? at("sysH") : 1), scale);
     });
-    spinners.forEach(({ group, speed }) => { group.rotation.y = time * speed; });
-    pulses.forEach(({ dot, offset }) => {
-      dot.position.y = 12 - ((time * 0.28 + offset) % 1) * 11.5;
+    spinners.forEach(({ group, speed }) => { group.rotation.y = time * speed + progress * 6; });
+    const linked = view !== undefined || progress < 0.85;
+    pulses.forEach(({ rail, dot, offset }) => {
+      rail.visible = dot.visible = linked;
+      rail.scale.y = uiY;
+      rail.position.y = uiY / 2;
+      dot.position.y = uiY * (1 - ((time * 0.28 + offset) % 1));
     });
-    materials.forEach((m) => m.material.color.set(!focus || focus === m.layer ? m.color : dimColor));
+    materials.forEach((m) => m.material.color.set(!active || active === m.layer ? m.color : dimColor));
+    camera.position.y = at("camY") + 33.4;
+    camera.zoom = at("zoom");
+    camera.updateProjectionMatrix();
     renderer.render(scene, camera);
-    const settling = intro > 0.002 || Math.abs(target - spread) > 0.002 || Math.abs(targetTurn - turn) > 0.001;
-    if (playing || settling) invalidate();
+    if (playing || Math.abs(target - progress) > 0.001 || Math.abs(pointer - turn) > 0.001) invalidate();
     else last = 0;
   };
   const invalidate = () => { if (!frame) frame = requestAnimationFrame(draw); };
@@ -174,8 +186,8 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
     invalidate();
   };
   const onPointer = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse" || !playing) return;
-    targetTurn = (e.clientX / window.innerWidth - 0.5) * 0.7;
+    if (light || e.pointerType !== "mouse" || !playing) return;
+    pointer = (e.clientX / window.innerWidth - 0.5) * 0.3;
     invalidate();
   };
 
@@ -183,24 +195,21 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
   ro.observe(host);
   const io = new IntersectionObserver(([entry]) => { visible = !!entry?.isIntersecting; last = 0; invalidate(); });
   io.observe(host);
-  window.addEventListener("scroll", invalidate, { passive: true });
   window.addEventListener("pointermove", onPointer, { passive: true });
   resize();
 
   return {
-    setFocus: (layer) => { focus = layer; invalidate(); },
+    setProgress: (value) => { target = value; invalidate(); },
     setPlaying: (value) => { playing = value; invalidate(); },
-    setExplode: (progress) => { explode = progress === null ? null : Math.min(1, Math.max(0, progress)); invalidate(); },
-    getLayer: (layer) => rigs[layers.indexOf(layer)]!.pivot,
     dispose: () => {
       cancelAnimationFrame(frame);
       ro.disconnect();
       io.disconnect();
-      window.removeEventListener("scroll", invalidate);
       window.removeEventListener("pointermove", onPointer);
       resources.forEach((r) => r.dispose());
       canvas.removeEventListener("webglcontextlost", lost);
       renderer.dispose();
+      renderer.forceContextLoss();
       canvas.remove();
     },
   };
