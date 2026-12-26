@@ -23,6 +23,24 @@
     "secondary": "Lihat yang kami buat",
     "legend": "Sorot satu lapisan game"
   },
+  "story": {
+    "world": {
+      "title": "Bangun dunianya",
+      "body": "Terrain, bangunan, dan elemen modular memberi pemain tempat untuk dijelajahi."
+    },
+    "systems": {
+      "title": "Rangkai sistemnya",
+      "body": "Scripting, mekanik, dan logika game menentukan apa yang terjadi saat pemain bertindak."
+    },
+    "interface": {
+      "title": "Bentuk antarmukanya",
+      "body": "HUD, menu, dan umpan balik membuat pemain bisa membaca game dan merespons."
+    },
+    "final": {
+      "title": "Tiga lapisan, satu game",
+      "body": "Dunia, sistem, dan antarmuka baru menjadi game saat bekerja bersama."
+    }
+  },
   "layers": {
     "world": "Dunia",
     "systems": "Sistem",

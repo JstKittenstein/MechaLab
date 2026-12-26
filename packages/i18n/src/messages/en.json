@@ -23,6 +23,24 @@
     "secondary": "See what we build",
     "legend": "Highlight a layer of the game"
   },
+  "story": {
+    "world": {
+      "title": "Build the world",
+      "body": "Terrain, buildings and modular pieces give players a place to explore."
+    },
+    "systems": {
+      "title": "Wire the systems",
+      "body": "Scripting, mechanics and game logic decide what happens when a player acts."
+    },
+    "interface": {
+      "title": "Shape the interface",
+      "body": "HUD, menus and feedback let players read the game and respond."
+    },
+    "final": {
+      "title": "Three layers, one game",
+      "body": "The world, the systems and the interface only become a game when they work together."
+    }
+  },
   "layers": {
     "world": "World",
     "systems": "Systems",

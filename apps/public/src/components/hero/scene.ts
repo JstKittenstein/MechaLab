@@ -2,18 +2,35 @@ import {
   AmbientLight, BoxGeometry, CylinderGeometry, DirectionalLight, EdgesGeometry, Group, LineBasicMaterial,
   LineSegments, Mesh, MeshLambertMaterial, OrthographicCamera, Scene, WebGLRenderer, type BufferGeometry,
 } from "three";
-import { blocks, dimColor, layers, lift, type Layer } from "./geometry";
+import { dimColor, type Layer } from "./geometry";
+import { layers, parts, rig } from "./machine";
 
 export type AssemblyScene = {
-  setFocus: (layer: Layer | null) => void;
+  setProgress: (progress: number) => void;
   setPlaying: (playing: boolean) => void;
   dispose: () => void;
 };
 
+/** Scroll keyframes: core, world, systems, interface, final assembly. */
+const STOPS = [0, 0.25, 0.5, 0.75, 0.95];
+const KEYS = {
+  worldS: [1, 1.12, 1, 1, 1],
+  sysY: [3.2, 6.6, 6.6, 6, -0.35], sysS: [1, 0.85, 1, 0.75, 1], sysH: [1, 1, 1, 1, 0.15],
+  uiY: [5.6, 11.6, 12.5, 11, 3.7], uiS: [1, 0.85, 0.7, 1.05, 1],
+  camY: [4, 1.8, 7.2, 11, 2], zoom: [1.1, 1.45, 1.45, 1.45, 1.3], turn: [0, -0.2, 0.2, -0.15, 0],
+};
+const sample = (values: number[], p: number) => {
+  let i = 0;
+  while (i < STOPS.length - 2 && p > STOPS[i + 1]!) i++;
+  const t = Math.min(1, Math.max(0, (p - STOPS[i]!) / (STOPS[i + 1]! - STOPS[i]!)));
+  return values[i]! + (values[i + 1]! - values[i]!) * t * t * (3 - 2 * t);
+};
+
 /** Three layers of a game as one machine. Off-screen and hidden tabs cost nothing. */
 export function createScene(host: HTMLElement, onLost: () => void): AssemblyScene {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  const light = window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
+  const renderer = new WebGLRenderer({ antialias: !light, alpha: true, powerPreference: "low-power" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, light ? 1.25 : 1.5));
   const canvas = renderer.domElement;
   canvas.setAttribute("aria-hidden", "true");
   Object.assign(canvas.style, { position: "absolute", inset: "0", width: "100%", height: "100%" });
@@ -23,8 +40,8 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
 
   const scene = new Scene();
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
-  camera.position.set(40, 39, 40);
-  camera.lookAt(0, 5.6, 0);
+  camera.position.set(40, 37.4, 40);
+  camera.lookAt(0, 4, 0);
   scene.add(new AmbientLight(0xffffff, 1.5));
   const sun = new DirectionalLight(0xffffff, 2.1);
   sun.position.set(3, 9, 6);
@@ -35,15 +52,16 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
 
   const root = new Group();
   scene.add(root);
-  const groups = layers.map(() => {
-    const g = new Group();
-    g.position.set(-3, 0, -3);
-    const pivot = new Group();
-    pivot.add(g);
-    root.add(pivot);
-    return g;
+  // anchor (rig pose) > pivot (free for animation) > content (offset by the pivot point)
+  const rigs = layers.map((layer) => {
+    const anchor = new Group(), pivot = new Group(), content = new Group();
+    const [px, py, pz] = rig[layer].pivot;
+    content.position.set(-px, -py, -pz);
+    pivot.add(content);
+    anchor.add(pivot);
+    root.add(anchor);
+    return { layer, anchor, pivot, content };
   });
-
   const resources: { dispose: () => void }[] = [];
   const keep = <T extends { dispose: () => void }>(r: T) => (resources.push(r), r);
   const edge = keep(new LineBasicMaterial({ color: "#101216" }));
@@ -51,85 +69,103 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
   const boxEdges = keep(new EdgesGeometry(box));
   const materials: { layer: Layer; color: string; material: MeshLambertMaterial }[] = [];
 
-  const add = (layer: Layer, color: string, geometry: BufferGeometry, edges: BufferGeometry, parent = groups[layers.indexOf(layer)]!) => {
-    const material = keep(new MeshLambertMaterial({ color, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+  const paint = (layer: Layer, color: string) => {
+    const material = keep(new MeshLambertMaterial({ color, flatShading: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
     materials.push({ layer, color, material });
-    const mesh = new Mesh(geometry, material);
+    return material;
+  };
+  const add = (layer: Layer, color: string, geometry: BufferGeometry, edges: BufferGeometry, parent: Group) => {
+    const mesh = new Mesh(geometry, paint(layer, color));
     mesh.add(new LineSegments(edges, edge));
     parent.add(mesh);
     return mesh;
   };
 
-  blocks.forEach((k) => {
-    const mesh = add(k.layer, k.color, box, boxEdges);
-    mesh.scale.set(k.w, k.h, k.d);
-    mesh.position.set(k.x + k.w / 2, k.y + k.h / 2, k.z + k.d / 2);
-  });
-
-  // Gears on the systems board.
-  const gear = (radius: number, teeth: number, x: number, z: number, color: string) => {
-    const g = new Group();
-    g.position.set(x, 3.75, z);
-    groups[1]!.add(g);
-    const disc = keep(new CylinderGeometry(radius, radius, 0.28, 24));
-    add("systems", color, disc, keep(new EdgesGeometry(disc, 30)), g);
-    for (let i = 0; i < teeth; i++) {
-      const a = (i / teeth) * Math.PI * 2;
-      const tooth = add("systems", color, box, boxEdges, g);
-      tooth.scale.set(0.26, 0.28, 0.2);
-      tooth.position.set(Math.cos(a) * radius, 0, Math.sin(a) * radius);
-      tooth.rotation.y = -a;
+  const shapes = new Map<string, [BufferGeometry, BufferGeometry]>();
+  const shape = (sides: number, taper: number) => {
+    const key = `${sides}:${taper}`;
+    let found = shapes.get(key);
+    if (!found) {
+      const r = sides === 4 ? Math.SQRT1_2 : 0.5;
+      const geometry = keep(new CylinderGeometry(r * taper, r, 1, sides, 1, false, Math.PI / sides));
+      found = [geometry, keep(new EdgesGeometry(geometry, 20))];
+      shapes.set(key, found);
     }
-    const hub = add("systems", "#101216", box, boxEdges, g);
-    hub.scale.set(0.25, 0.4, 0.25);
-    return g;
+    return found;
   };
-  const gears = [gear(0.75, 12, 2.9, 3, "#f6f4ef"), gear(0.45, 8, 3.95, 3, "#ffc61a")];
+
+  const spinners = new Map<string, { group: Group; speed: number }>();
+  parts.forEach((k) => {
+    let parent = rigs[layers.indexOf(k.layer)]!.content;
+    let ox = 0, oz = 0;
+    if (k.spin) {
+      const [cx, cz, speed] = k.spin;
+      let spinner = spinners.get(`${cx}:${cz}`);
+      if (!spinner) {
+        spinner = { group: new Group(), speed };
+        spinner.group.position.set(cx, 0, cz);
+        parent.add(spinner.group);
+        spinners.set(`${cx}:${cz}`, spinner);
+      }
+      parent = spinner.group;
+      ox = cx;
+      oz = cz;
+    }
+    const mesh = add(k.layer, k.color, ...shape(k.sides, k.taper), parent);
+    mesh.scale.set(k.w, k.h, k.d);
+    mesh.position.set(k.x + k.w / 2 - ox, k.y + k.h / 2, k.z + k.d / 2 - oz);
+  });
 
   // Data pulses: input travels from interface to systems to world.
   const pulses = [[0.5, 5.5], [5.5, 0.5], [5.5, 5.5]].map(([x, z], i) => {
     const rail = add("systems", "#6d7dff", box, boxEdges, root);
-    rail.scale.set(0.04, 9, 0.04);
-    rail.position.set(x! - 3, 5, z! - 3);
+    rail.scale.set(0.04, 11.5, 0.04);
+    rail.position.set(x! - 3, 6, z! - 3);
     const dot = add("interface", "#ffc61a", box, boxEdges, root);
     dot.scale.setScalar(0.28);
     dot.position.set(x! - 3, 0, z! - 3);
-    return { dot, offset: i / 3 };
+    return { rail, dot, offset: i / 3 };
   });
 
-  let spread = 0.6, turn = 0, targetTurn = 0, frame = 0, visible = true, playing = true;
-  let time = 0, last = 0, intro = 1;
-  let focus: Layer | null = null;
-
-  const targetSpread = () => {
-    if (focus) return 0.95;
-    const rect = host.getBoundingClientRect();
-    return 0.6 + Math.min(1, Math.max(0, (80 - rect.top) / rect.height)) * 0.4;
-  };
+  let progress = 0, target = 0, turn = 0, pointer = 0, frame = 0, visible = true, playing = true;
+  let time = 0, last = 0;
 
   const draw = (now: number) => {
     frame = 0;
     if (!visible) return;
+    // Mobile renders at about 30 fps.
+    if (light && last && now - last < 30) return invalidate();
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
     last = now;
     if (playing) time += dt;
-    const target = targetSpread();
-    spread += (target - spread) * 0.08;
-    turn += (targetTurn - turn) * 0.06;
-    intro *= 0.93;
-    root.rotation.y = turn + Math.sin(time * 0.25) * 0.09;
-    groups.forEach((g, i) => {
-      g.position.y = lift(layers[i]!, spread) + Math.sin(time * 1.1 + i * 2) * 0.09 + intro * (2 + i * 4);
+    const ease = 1 - Math.exp(-dt * 9);
+    progress += (target - progress) * ease;
+    turn += (pointer - turn) * ease * 0.5;
+    const at = (key: keyof typeof KEYS) => sample(KEYS[key], progress);
+    root.rotation.y = turn + at("turn") + Math.sin(time * 0.25) * 0.05;
+    const [sysY, sysS, uiY, uiS] = [at("sysY"), at("sysS"), at("uiY"), at("uiS")];
+    const active = progress > 0.12 && progress < 0.86 ? layers[Math.min(2, Math.max(0, Math.round(progress * 4) - 1))] : null;
+    rigs.forEach(({ anchor, layer }) => {
+      const [px, , pz] = rig[layer].pivot;
+      const y = layer === "world" ? 0 : layer === "systems" ? sysY : uiY;
+      const scale = layer === "world" ? at("worldS") : layer === "systems" ? sysS : uiS;
+      anchor.position.set(px - 3, y, pz - 3);
+      anchor.scale.set(scale, scale * (layer === "systems" ? at("sysH") : 1), scale);
     });
-    gears[0]!.rotation.y = time * 0.6;
-    gears[1]!.rotation.y = -time * 0.9;
-    pulses.forEach(({ dot, offset }) => {
-      dot.position.y = 9 - ((time * 0.28 + offset) % 1) * 8;
+    spinners.forEach(({ group, speed }) => { group.rotation.y = time * speed + progress * 6; });
+    const linked = progress < 0.85;
+    pulses.forEach(({ rail, dot, offset }) => {
+      rail.visible = dot.visible = linked;
+      rail.scale.y = uiY;
+      rail.position.y = uiY / 2;
+      dot.position.y = uiY * (1 - ((time * 0.28 + offset) % 1));
     });
-    materials.forEach((m) => m.material.color.set(!focus || focus === m.layer ? m.color : dimColor));
+    materials.forEach((m) => m.material.color.set(!active || active === m.layer ? m.color : dimColor));
+    camera.position.y = at("camY") + 33.4;
+    camera.zoom = at("zoom");
+    camera.updateProjectionMatrix();
     renderer.render(scene, camera);
-    const settling = intro > 0.002 || Math.abs(target - spread) > 0.002 || Math.abs(targetTurn - turn) > 0.001;
-    if (playing || settling) invalidate();
+    if (playing || Math.abs(target - progress) > 0.001 || Math.abs(pointer - turn) > 0.001) invalidate();
     else last = 0;
   };
   const invalidate = () => { if (!frame) frame = requestAnimationFrame(draw); };
@@ -138,14 +174,14 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
     const { clientWidth: w, clientHeight: h } = host;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    const halfH = Math.max(7.6, 5.2 / (w / h));
+    const halfH = Math.max(8.8, 6.2 / (w / h));
     Object.assign(camera, { left: -halfH * (w / h), right: halfH * (w / h), top: halfH, bottom: -halfH });
     camera.updateProjectionMatrix();
     invalidate();
   };
   const onPointer = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse" || !playing) return;
-    targetTurn = (e.clientX / window.innerWidth - 0.5) * 0.7;
+    if (light || e.pointerType !== "mouse" || !playing) return;
+    pointer = (e.clientX / window.innerWidth - 0.5) * 0.3;
     invalidate();
   };
 
@@ -153,18 +189,16 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
   ro.observe(host);
   const io = new IntersectionObserver(([entry]) => { visible = !!entry?.isIntersecting; last = 0; invalidate(); });
   io.observe(host);
-  window.addEventListener("scroll", invalidate, { passive: true });
   window.addEventListener("pointermove", onPointer, { passive: true });
   resize();
 
   return {
-    setFocus: (layer) => { focus = layer; invalidate(); },
+    setProgress: (value) => { target = value; invalidate(); },
     setPlaying: (value) => { playing = value; invalidate(); },
     dispose: () => {
       cancelAnimationFrame(frame);
       ro.disconnect();
       io.disconnect();
-      window.removeEventListener("scroll", invalidate);
       window.removeEventListener("pointermove", onPointer);
       resources.forEach((r) => r.dispose());
       canvas.removeEventListener("webglcontextlost", lost);

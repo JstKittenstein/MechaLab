@@ -4,7 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { Arrow } from "@/components/brand";
 import { ContactCta } from "@/components/contact-cta";
-import { HeroVisual } from "@/components/hero/hero-visual";
+import { HeroStory } from "@/components/hero/hero-story";
 import { IsoAssembly } from "@/components/hero/iso";
 import { ProjectPreview } from "@/components/project-preview";
 import { ServiceList } from "@/components/service-list";
@@ -24,26 +24,25 @@ export default function Page({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      <div className="ui-dark ui-blueprint overflow-hidden">
-        <Container className="ui-grid items-center pt-10 pb-8 lg:min-h-[calc(100svh-var(--header))] lg:py-8">
-          {/* Type on the left, the machine on the right, reaching under the headline's ragged edge. */}
-          <div className="relative z-10 col-span-4 md:col-span-12 lg:col-span-7">
-            <h1 className="ui-mega lg:text-[clamp(3rem,5.3vw,5.75rem)]">{t("hero.title")}</h1>
-            <p className="ui-lead ui-muted mt-8 border-l-4 border-signal pl-5 lg:max-w-[28em]">{t("hero.lead")}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Link href="/contact" className="ui-button ui-button-primary">{t("nav.cta")}<Arrow /></Link>
-              <ButtonLink href="#services" variant="quiet">{t("hero.secondary")}</ButtonLink>
+      <div className="ui-dark ui-blueprint">
+        <HeroStory
+          intro={
+            <div>
+              <h1 className="ui-mega !text-[clamp(2.25rem,5vw,5.25rem)]">{t("hero.title")}</h1>
+              <p className="ui-lead ui-muted mt-5 border-l-4 border-signal pl-5 lg:max-w-[28em]">{t("hero.lead")}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-6">
+                <Link href="/contact" className="ui-button ui-button-primary">{t("nav.cta")}<Arrow /></Link>
+                <ButtonLink href="#services" variant="quiet">{t("hero.secondary")}</ButtonLink>
+              </div>
             </div>
-          </div>
-          <div className="col-span-4 self-stretch md:col-span-12 lg:col-span-5">
-            <HeroVisual
-              legend={t("hero.legend")}
-              pause={t("hero.pause")}
-              play={t("hero.play")}
-              labels={{ world: t("layers.world"), systems: t("layers.systems"), interface: t("layers.interface") }}
-            />
-          </div>
-        </Container>
+          }
+          stages={{ world: { title: t("story.world.title"), body: t("story.world.body") }, systems: { title: t("story.systems.title"), body: t("story.systems.body") }, interface: { title: t("story.interface.title"), body: t("story.interface.body") } }}
+          final={{ title: t("story.final.title"), body: t("story.final.body") }}
+          labels={{ world: t("layers.world"), systems: t("layers.systems"), interface: t("layers.interface") }}
+          nav={t("hero.legend")}
+          pause={t("hero.pause")}
+          play={t("hero.play")}
+        />
       </div>
 
       {/* Capability band: slides with the scroll, and is repeated on the service pages for reading. */}
