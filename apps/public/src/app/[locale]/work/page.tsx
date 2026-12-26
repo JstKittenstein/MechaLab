@@ -6,11 +6,11 @@ import { use } from "react";
 import { ContactCta } from "@/components/contact-cta";
 import { PageIntro } from "@/components/page-intro";
 import { ProjectPreview } from "@/components/project-preview";
-import { projects } from "@/content/projects";
+import { hasRealProjects, projects } from "@/content/projects";
 import { pageMetadata } from "@/i18n/metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/work">): Promise<Metadata> {
-  return pageMetadata((await params).locale, "work.title", "work.lead");
+  return pageMetadata((await params).locale, "work.title", hasRealProjects ? "work.leadReal" : "work.lead");
 }
 
 export default function Page({ params }: PageProps<"/[locale]/work">) {
@@ -18,7 +18,7 @@ export default function Page({ params }: PageProps<"/[locale]/work">) {
   const t = useTranslations("work");
   return (
     <>
-      <PageIntro title={t("title")} lead={t("lead")} />
+      <PageIntro title={t("title")} lead={t(hasRealProjects ? "leadReal" : "lead")} />
       <div className="ui-dark">
       <Container className="ui-section">
         {projects.length === 0 ? (

@@ -9,12 +9,18 @@ import { ContactCta } from "@/components/contact-cta";
 import { PageIntro } from "@/components/page-intro";
 import { ProjectDrawing } from "@/components/project-preview";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
+import { checkProjects } from "@/content/check-projects";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 
-export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => {
+  checkProjects();
+  return projects.map(({ slug }) => ({ slug }));
+};
+// Only slugs listed in the data file exist.
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/work/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
@@ -49,7 +55,7 @@ export default function Page({ params }: PageProps<"/[locale]/work/[slug]">) {
         )}
       </PageIntro>
       {project.gallery.length > 0 ? (
-        <ScreenshotGallery title={t("work.gallery")} shots={project.gallery.map((g) => ({ ...g, alt: g.alt[lang] }))} />
+        <ScreenshotGallery title={t("work.gallery")} shots={project.gallery.map((g, n) => ({ src: g.src, alt: g.alt?.[lang] ?? t("work.shot", { title: text.title, number: n + 1 }) }))} />
       ) : (
         <figure className="ui-dark ui-blueprint">
           <div className="ui-container py-12">
@@ -75,7 +81,7 @@ export default function Page({ params }: PageProps<"/[locale]/work/[slug]">) {
           <div className="col-span-4 md:col-span-7 md:col-start-6">
             <h2 className="ui-title">{t("work.about")}</h2>
             <p className="ui-lead mt-4 whitespace-pre-line">{text.body}</p>
-            {text.features.length > 0 && (
+            {text.features && text.features.length > 0 && (
               <>
                 <h2 className="ui-heading mt-12">{t("work.features")}</h2>
                 <ul className="mt-4 border-t-2 border-ink">
@@ -86,16 +92,18 @@ export default function Page({ params }: PageProps<"/[locale]/work/[slug]">) {
           </div>
         </Container>
       </Section>
-      <nav aria-label={t("work.pager")} className="border-t border-line">
-        <Container className="grid gap-6 py-10 sm:grid-cols-2">
-          {([["previous", previous], ["next", next]] as const).map(([direction, p]) => (
-            <Link key={direction} href={`/work/${p.slug}`} className={`group block border-2 border-ink p-6 hover:bg-ink hover:text-paper ${direction === "next" ? "sm:text-right" : ""}`}>
-              <span className="block text-sm">{t(`work.${direction}`)}</span>
-              <span className="ui-heading underline-offset-4 group-hover:underline">{p.text[lang].title}</span>
-            </Link>
-          ))}
-        </Container>
-      </nav>
+      {projects.length > 1 && (
+        <nav aria-label={t("work.pager")} className="border-t border-line">
+          <Container className="grid gap-6 py-10 sm:grid-cols-2">
+            {([["previous", previous], ["next", next]] as const).map(([direction, p]) => (
+              <Link key={direction} href={`/work/${p.slug}`} className={`group block border-2 border-ink p-6 hover:bg-ink hover:text-paper ${direction === "next" ? "sm:text-right" : ""}`}>
+                <span className="block text-sm">{t(`work.${direction}`)}</span>
+                <span className="ui-heading underline-offset-4 group-hover:underline">{p.text[lang].title}</span>
+              </Link>
+            ))}
+          </Container>
+        </nav>
+      )}
       <ContactCta />
     </>
   );

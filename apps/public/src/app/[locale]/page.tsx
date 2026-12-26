@@ -8,7 +8,7 @@ import { HeroStory } from "@/components/hero/hero-story";
 import { Machine3D } from "@/components/hero/machine-3d";
 import { ProjectPreview } from "@/components/project-preview";
 import { ServiceList } from "@/components/service-list";
-import { projects } from "@/content/projects";
+import { featuredProjects, hasRealProjects } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 
 const workSpans = ["md:col-span-12", "md:col-span-7", "md:col-span-5 md:mt-24"];
@@ -64,10 +64,10 @@ export default function Page({ params }: PageProps<"/[locale]">) {
         <Container>
           <div className="ui-grid items-end">
             <h2 id="work-title" className="ui-reveal ui-display col-span-4 uppercase md:col-span-8">{t("work.title")}</h2>
-            <p className="ui-lead ui-muted col-span-4 md:col-span-4">{t("work.lead")}</p>
+            <p className="ui-lead ui-muted col-span-4 md:col-span-4">{t(hasRealProjects ? "work.leadReal" : "work.lead")}</p>
           </div>
           <ul className="ui-grid mt-14">
-            {projects.map((project, i) => (
+            {featuredProjects.map((project, i) => (
               <ProjectPreview key={project.slug} project={project} wide={i === 0} className={`col-span-4 ${workSpans[i % workSpans.length]}`} />
             ))}
           </ul>

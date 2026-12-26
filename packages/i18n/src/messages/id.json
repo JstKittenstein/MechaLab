@@ -132,7 +132,9 @@
     "details": "Lihat detail proyek",
     "close": "Tutup",
     "newTab": "(terbuka di tab baru)",
-    "noLink": "Link Roblox untuk peta ini belum tersedia."
+    "noLink": "Link Roblox untuk peta ini belum tersedia.",
+    "leadReal": "Pilihan karya Roblox dari MechaLab.",
+    "shot": "{title}, tangkapan layar {number}"
   },
   "contact": {
     "title": "Punya ide game?",

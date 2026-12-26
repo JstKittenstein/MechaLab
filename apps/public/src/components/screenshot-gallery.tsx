@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-type Shot = { src: string; width: number; height: number; alt: string };
+type Shot = { src: string; alt: string };
 
 /** Large mouse screens only; touch, small or short windows and reduced motion swipe natively. */
 const pinQuery = "(min-width: 64rem) and (min-height: 40rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
@@ -55,10 +55,11 @@ export function ScreenshotGallery({ title, shots }: { title: string; shots: read
           aria-label={distance ? undefined : title}
           className={distance ? "overflow-hidden" : "snap-x snap-mandatory scroll-px-[var(--gutter)] overflow-x-auto overscroll-x-contain pb-4"}
         >
+          {/* Fixed 16:9 frames: no pixel sizes to type; other shapes are letterboxed. */}
           <ul ref={track} className="flex w-max gap-5 px-[var(--gutter)]">
             {shots.map((shot) => (
-              <li key={shot.src} className="shrink-0 snap-start">
-                <Image {...shot} alt={shot.alt} sizes="(min-width: 64rem) 70vw, 85vw" className="h-auto w-[85vw] border border-[var(--rule)] lg:h-[60vh] lg:w-auto lg:max-w-[80vw] lg:object-contain" />
+              <li key={shot.src} className="relative aspect-video w-[85vw] shrink-0 snap-start border border-[var(--rule)] lg:h-[60vh] lg:w-auto">
+                <Image src={shot.src} alt={shot.alt} fill sizes="(min-width: 64rem) 70vw, 85vw" className="object-contain" />
               </li>
             ))}
           </ul>

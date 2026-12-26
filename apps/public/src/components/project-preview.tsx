@@ -17,7 +17,9 @@ export function ProjectPreview({ project, className = "", heading: Heading = "h3
     <>
       <div className={project.thumbnail ? "overflow-hidden border-b border-[var(--rule)]" : "ui-blueprint border-b border-[var(--rule)] p-6"}>
         {project.thumbnail ? (
-          <Image {...project.thumbnail} alt="" sizes="(min-width: 48rem) 60vw, 100vw" className={`ui-art w-full object-cover ${height}`} />
+          <div className={`relative ${height}`}>
+            <Image src={project.thumbnail} alt="" fill sizes="(min-width: 48rem) 60vw, 100vw" className="ui-art object-cover" />
+          </div>
         ) : (
           <ProjectDrawing project={project} className={`ui-art w-full ${height}`} />
         )}
