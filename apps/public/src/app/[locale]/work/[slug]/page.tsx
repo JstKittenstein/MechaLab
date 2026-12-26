@@ -35,17 +35,17 @@ export default function Page({ params }: PageProps<"/[locale]/work/[slug]">) {
   return (
     <>
       <PageIntro title={t(`work.items.${project.key}.title`)} lead={t(`work.items.${project.key}.summary`)}>
-        {project.sample && <p className="mt-6 border-l-4 border-signal pl-4 font-semibold">{t("work.sampleNote")}</p>}
+        {project.sample && <p className="mt-6 w-fit bg-signal px-4 py-2 font-bold text-ink">{t("work.sampleNote")}</p>}
       </PageIntro>
-      <div className="border-y border-line bg-sheet">
-        <figure className="ui-container py-10">
-          <ProjectDrawing project={project} className="h-80 w-full md:h-[30rem]" />
+      <figure className="ui-dark ui-blueprint">
+        <div className="ui-container py-12">
+          <ProjectDrawing project={project} className="h-80 w-full md:h-[36rem]" />
           <figcaption className="ui-muted text-center">{t("work.drawing")}</figcaption>
-        </figure>
-      </div>
+        </div>
+      </figure>
       <Section>
         <Container className="ui-grid">
-          <dl className="col-span-4 md:col-span-4">
+          <dl className="col-span-4 self-start border-t-4 border-cobalt bg-sheet p-6 md:col-span-4">
             <dt className="ui-muted">{t("work.status")}</dt>
             <dd className="font-semibold">{project.sample ? t("work.sample") : t("work.published")}</dd>
             <dt className="ui-muted mt-5">{t("work.scope")}</dt>
@@ -56,7 +56,7 @@ export default function Page({ params }: PageProps<"/[locale]/work/[slug]">) {
             ))}
           </dl>
           <div className="col-span-4 md:col-span-7 md:col-start-6">
-            <h2 className="ui-heading">{t("work.about")}</h2>
+            <h2 className="ui-title">{t("work.about")}</h2>
             <p className="ui-lead mt-4">{t(`work.items.${project.key}.body`)}</p>
           </div>
         </Container>
@@ -64,8 +64,8 @@ export default function Page({ params }: PageProps<"/[locale]/work/[slug]">) {
       <nav aria-label={t("work.pager")} className="border-t border-line">
         <Container className="grid gap-6 py-10 sm:grid-cols-2">
           {([["previous", previous], ["next", next]] as const).map(([direction, p]) => (
-            <Link key={direction} href={`/work/${p.slug}`} className={`group block ${direction === "next" ? "sm:text-right" : ""}`}>
-              <span className="ui-muted block">{t(`work.${direction}`)}</span>
+            <Link key={direction} href={`/work/${p.slug}`} className={`group block border-2 border-ink p-6 hover:bg-ink hover:text-paper ${direction === "next" ? "sm:text-right" : ""}`}>
+              <span className="block text-sm">{t(`work.${direction}`)}</span>
               <span className="ui-heading underline-offset-4 group-hover:underline">{t(`work.items.${p.key}.title`)}</span>
             </Link>
           ))}

@@ -1,27 +1,29 @@
 import { Container } from "@repo/ui";
 import { useTranslations } from "next-intl";
+import { BrandMark } from "@/components/brand";
 import { sections } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
 export function SiteFooter() {
   const t = useTranslations();
   return (
-    <footer className="ui-footer">
-      <Container className="flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="ui-title">MechaLab</p>
-          <p className="mt-3 text-line">{t("footer.line")}</p>
+    <footer className="ui-footer ui-dark ui-blueprint">
+      <Container className="ui-grid py-16">
+        <div className="col-span-4 md:col-span-5">
+          <BrandMark className="size-14" />
+          <p className="ui-heading mt-6 max-w-[16ch]">{t("footer.line")}</p>
         </div>
-        <nav aria-label={t("footer.label")}>
-          <ul className="flex flex-wrap gap-x-7">
+        <nav aria-label={t("footer.label")} className="col-span-4 md:col-span-4 md:col-start-8">
+          <ul>
             {sections.map(({ id, href }) => (
-              <li key={id}><Link href={href} className="ui-navlink">{t(`nav.${id}`)}</Link></li>
+              <li key={id} className="border-b border-[var(--rule)]"><Link href={href} className="ui-navlink w-full py-2 text-lg">{t(`nav.${id}`)}</Link></li>
             ))}
-            <li><a href="#top" className="ui-navlink">{t("footer.top")}</a></li>
+            <li><a href="#top" className="ui-navlink w-full py-2 text-signal">{t("footer.top")}</a></li>
           </ul>
         </nav>
       </Container>
-      <Container className="pb-8 text-sm text-line">
+      <p aria-hidden="true" className="ui-wordmark text-coal">MechaLab</p>
+      <Container className="border-t border-[var(--rule)] py-6 text-sm text-mist">
         <p>{t("footer.trademark")}</p>
       </Container>
     </footer>

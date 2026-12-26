@@ -8,7 +8,7 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
   const t = useTranslations("error");
   return (
     <PageIntro title={t("title")} lead={t("lead")}>
-      <Button className="mt-8" onClick={reset}>{t("retry")}</Button>
+      <Button variant="signal" className="mt-8" onClick={reset}>{t("retry")}</Button>
     </PageIntro>
   );
 }

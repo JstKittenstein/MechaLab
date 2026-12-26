@@ -5,7 +5,7 @@
 @source "../../../../../packages/ui/src";
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1rem); }
   body { background: var(--surface); color: var(--text); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
 }
 

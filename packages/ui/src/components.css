@@ -1,9 +1,6 @@
 /*
- * Interaction conventions:
- * - Actions are cobalt; hover darkens, never moves layout.
- * - Focus is always a 3px outline in the current text colour.
- * - Targets are at least 44px tall.
- * - Motion answers an action and respects prefers-reduced-motion.
+ * Conventions: actions carry a notched corner; focus is a 3px outline in the text colour;
+ * targets are at least 44px; motion respects prefers-reduced-motion.
  */
 @layer components {
   .ui-container { width: 100%; max-width: var(--container-page); margin-inline: auto; padding-inline: var(--gutter); }
@@ -11,63 +8,91 @@
   .ui-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1rem; row-gap: 2rem; }
   @media (min-width: 48rem) { .ui-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; } }
 
-  .ui-display { font-size: var(--text-display); line-height: 0.95; font-weight: 800; font-stretch: 118%; letter-spacing: -0.025em; text-wrap: balance; }
-  .ui-title { font-size: var(--text-title); line-height: 1.02; font-weight: 750; font-stretch: 112%; letter-spacing: -0.02em; text-wrap: balance; }
-  .ui-heading { font-size: var(--text-heading); line-height: 1.15; font-weight: 700; font-stretch: 108%; }
+  /* Dark ground: remaps semantic tokens so every component inside follows. */
+  .ui-dark { --text: var(--color-paper); --text-muted: var(--color-mist); --rule: #343945; --surface-raised: var(--color-coal); background-color: var(--color-ink); color: var(--text); }
+  .ui-blueprint { background-image: linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px); background-size: 4rem 4rem; background-position: center top; }
+
+  .ui-mega, .ui-display, .ui-title, .ui-heading { text-wrap: balance; overflow-wrap: break-word; }
+  .ui-mega { font-size: var(--text-mega); line-height: 0.9; font-weight: 850; font-stretch: 125%; letter-spacing: -0.035em; text-transform: uppercase; }
+  .ui-display { font-size: var(--text-display); line-height: 0.92; font-weight: 850; font-stretch: 122%; letter-spacing: -0.03em; }
+  .ui-title { font-size: var(--text-title); line-height: 0.98; font-weight: 800; font-stretch: 115%; letter-spacing: -0.025em; }
+  .ui-heading { font-size: var(--text-heading); line-height: 1.1; font-weight: 750; font-stretch: 112%; letter-spacing: -0.01em; }
   .ui-lead { font-size: var(--text-lead); line-height: 1.5; max-width: 34em; }
   .ui-muted { color: var(--text-muted); }
+  /* Phones: narrow the cut so long Indonesian words fit. */
+  @media (max-width: 40rem) { .ui-mega, .ui-display { font-stretch: 100%; } .ui-display { font-size: 2.25rem; } .ui-title { font-stretch: 100%; font-size: 1.75rem; } .ui-stack .ui-blueprint { padding: 0.5rem; } }
 
-  .ui-button { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; padding: 0.625rem 1.25rem; border: 2px solid transparent; border-radius: var(--radius-control); font-weight: 650; line-height: 1.2; text-align: center; transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease); }
+  .ui-button { display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: 0.875rem; padding: 0.75rem 1.5rem; border: 0; font-weight: 750; line-height: 1.2; text-align: center; clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%); transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease); }
+  .ui-button:focus-visible { outline-offset: -6px; }
   .ui-button-primary { background: var(--action); color: var(--action-text); }
   .ui-button-primary:hover { background: var(--action-hover); }
-  .ui-button-secondary { border-color: currentColor; }
+  .ui-button-signal { background: var(--color-signal); color: var(--color-ink); }
+  .ui-button-signal:hover { background: #fff; }
+  .ui-button-secondary { box-shadow: inset 0 0 0 2px currentColor; }
   .ui-button-secondary:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
-  .ui-button-quiet { padding-inline: 0; text-decoration: underline; text-underline-offset: 0.3em; }
-  .ui-button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .ui-button-quiet { clip-path: none; padding-inline: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+  .ui-button-quiet:focus-visible { outline-offset: 3px; }
+  .ui-button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-  .ui-field { display: grid; gap: 0.375rem; font-weight: 600; }
-  .ui-input { width: 100%; min-height: 2.75rem; padding: 0.625rem 0.75rem; border: 1px solid var(--color-slate); border-radius: var(--radius-control); background: var(--surface-raised); color: var(--text); font-weight: 400; }
-  textarea.ui-input { min-height: 8rem; resize: vertical; }
+  .ui-field { display: grid; gap: 0.5rem; font-weight: 700; }
+  .ui-input { width: 100%; min-height: 3.5rem; padding: 0.875rem 1rem; border: 0; border-bottom: 2px solid var(--color-slate); background: var(--color-paper); color: var(--color-ink); font-weight: 450; }
+  .ui-input:focus-visible { border-bottom-color: var(--color-cobalt); outline-offset: 0; outline-color: var(--color-cobalt); }
+  textarea.ui-input { min-height: 11rem; resize: vertical; }
   .ui-input[aria-invalid="true"] { border: 2px solid #b3261e; }
-  .ui-hint { font-weight: 400; font-size: 0.875rem; color: var(--text-muted); }
-  .ui-error { font-weight: 600; font-size: 0.875rem; color: #a11d15; }
+  .ui-hint { font-weight: 400; font-size: 0.875rem; color: var(--color-slate); }
+  .ui-error { font-weight: 650; font-size: 0.875rem; color: #a11d15; }
 
-  .ui-header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--rule); }
-  .ui-navlink { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 550; text-underline-offset: 0.4em; }
-  .ui-navlink:hover { text-decoration: underline; }
-  .ui-footer { background: var(--color-ink); color: var(--color-paper); }
+  .ui-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--rule); }
+  .ui-navlink { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 600; text-underline-offset: 0.4em; }
+  .ui-navlink:hover { text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 3px; }
+  /* Desktop nav tab: a signal bar grows from the header edge. */
+  .ui-tab { position: relative; display: flex; align-items: center; padding-inline: 1.25rem; min-height: var(--header); font-weight: 650; font-stretch: 112%; isolation: isolate; }
+  .ui-tab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-coal); scale: 1 0; transform-origin: bottom; transition: scale var(--duration) var(--ease); }
+  .ui-tab::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: var(--color-signal); scale: 0 1; transform-origin: left; transition: scale var(--duration) var(--ease); }
+  .ui-tab:is(:hover, :focus-visible)::before, .ui-tab[aria-current]::before { scale: 1; }
+  .ui-tab:is(:hover, [aria-current])::after { scale: 1; }
+  .ui-tab:focus-visible { outline-offset: -5px; }
+
+  .ui-frame { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--color-coal); border: 1px solid #343945; transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease); }
+  .ui-frame::before { content: ""; position: absolute; top: -1px; right: -1px; width: 3.5rem; height: 3.5rem; background: var(--color-cobalt); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  .ui-frame:is(:hover, :focus-visible) { border-color: var(--color-signal); background: #20242e; }
+
+  /* Service panels stack over each other while scrolling on large screens. */
+  @media (min-width: 64rem) and (min-height: 46rem) {
+    .ui-stack > li { position: sticky; top: calc(var(--header) + var(--i) * 1.25rem); }
+    .ui-stack > li:focus-within { z-index: 1; }
+  }
+  .ui-footer { overflow: hidden; }
+  .ui-wordmark { font-size: 12.2vw; line-height: 0.78; font-weight: 900; font-stretch: 125%; letter-spacing: -0.05em; text-transform: uppercase; white-space: nowrap; text-align: center; }
+  .ui-band { display: flex; width: max-content; gap: 3rem; white-space: nowrap; }
+  .ui-swatch { forced-color-adjust: none; }
 }
 
-/* Motion: only for people who have not asked for less. Nothing here changes layout. */
 @media (prefers-reduced-motion: no-preference) {
   @layer components {
-    .ui-page { animation: ui-fade 240ms var(--ease); }
-    .ui-menu-open { animation: ui-fade var(--duration) var(--ease); }
-    .ui-button:active:not(:disabled) { translate: 0 1px; }
-    .ui-navlink { text-decoration-color: currentColor; transition: text-underline-offset var(--duration) var(--ease); }
-    .ui-navlink:hover { text-underline-offset: 0.5em; }
-    .ui-card, .ui-row { transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease); }
-    .ui-card svg, .ui-row svg { transition: translate 320ms var(--ease); }
-    .ui-card:is(:hover, :focus-visible) svg, .ui-row:is(:hover, :focus-visible) svg { translate: 0 -0.5rem; }
-    .ui-button[aria-busy="true"]::before { content: ""; width: 1em; height: 1em; margin-right: 0.5em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ui-spin 700ms linear infinite; }
-    /* Scroll reveal without JavaScript; unsupported browsers simply show the content. */
+    .ui-page { animation: ui-enter 420ms var(--ease); }
+    .ui-menu-open { animation: ui-wipe 320ms var(--ease); }
+    .ui-button:active:not(:disabled) { translate: 0 2px; }
+    .ui-arrow { transition: translate var(--duration) var(--ease); }
+    :is(a, button):is(:hover, :focus-visible) .ui-arrow { translate: 0.35rem 0; }
+    .ui-art { transition: translate 500ms var(--ease), scale 500ms var(--ease); }
+    :is(a):is(:hover, :focus-visible) .ui-art { translate: 0 -0.6rem; scale: 1.05; }
+    .ui-button[aria-busy="true"]::before { content: ""; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ui-spin 700ms linear infinite; }
     @supports (animation-timeline: view()) {
       @media screen {
-        .ui-reveal { animation: ui-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+        .ui-reveal { animation: ui-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
         .ui-reveal:focus-within { animation: none; }
+        /* Moves only when the visitor scrolls. */
+        .ui-band { animation: ui-slide linear both; animation-timeline: view(); }
       }
     }
   }
 }
-@keyframes ui-fade { from { opacity: 0; } }
-@keyframes ui-rise { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes ui-enter { from { opacity: 0; translate: 0 1rem; } }
+@keyframes ui-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes ui-rise { from { opacity: 0.001; translate: 0 2.5rem; } }
+@keyframes ui-slide { from { translate: 0; } to { translate: -30% 0; } }
 @keyframes ui-spin { to { rotate: 1turn; } }
-
-@layer components {
-  .ui-card:is(:hover, :focus-visible) { border-style: solid; border-color: var(--color-line); }
-  .ui-row:is(:hover, :focus-visible) { background: var(--surface-raised); }
-  .ui-swatch { forced-color-adjust: none; }
-}
 
 @layer base {
   :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }

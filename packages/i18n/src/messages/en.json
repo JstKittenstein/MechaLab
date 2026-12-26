@@ -16,6 +16,8 @@
     "contact": "Contact"
   },
   "hero": {
+    "pause": "Pause motion",
+    "play": "Play motion",
     "title": "Roblox games, built part by part.",
     "lead": "MechaLab is an independent game development studio. We design the world, engineer the systems and shape the interface as one machine.",
     "secondary": "See what we build",

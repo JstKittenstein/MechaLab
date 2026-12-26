@@ -1,17 +1,26 @@
 import { useTranslations } from "next-intl";
+import { Arrow } from "@/components/brand";
 import { IsoAssembly } from "@/components/hero/iso";
 import type { Project } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 
-export function ProjectPreview({ project, className = "", heading: Heading = "h3" }:
-  { project: Project; className?: string; heading?: "h2" | "h3" }) {
+export function ProjectPreview({ project, className = "", heading: Heading = "h3", wide = false }:
+  { project: Project; className?: string; heading?: "h2" | "h3"; wide?: boolean }) {
   const t = useTranslations("work");
   return (
     <li className={`ui-reveal ${className}`}>
-      <Link href={`/work/${project.slug}`} className="group flex h-full flex-col ui-card border border-dashed border-slate p-6">
-        <ProjectDrawing project={project} className="h-48 w-full md:h-64" />
-        <Heading className="ui-heading mt-6 underline-offset-4 group-hover:underline">{t(`items.${project.key}.title`)}</Heading>
-        {project.sample && <p className="mt-2 w-fit border-l-4 border-signal pl-3">{t("sample")}</p>}
+      <Link href={`/work/${project.slug}`} className="ui-frame ui-dark">
+        <div className="ui-blueprint border-b border-[var(--rule)] p-6">
+          <ProjectDrawing project={project} className={`ui-art w-full ${wide ? "h-64 md:h-[32rem]" : "h-56 md:h-80"}`} />
+        </div>
+        <div className="flex flex-1 items-end justify-between gap-4 p-6">
+          <div>
+            <Heading className="ui-heading">{t(`items.${project.key}.title`)}</Heading>
+            <p className="ui-muted mt-2">{t(`items.${project.key}.summary`)}</p>
+            {project.sample && <p className="mt-3 w-fit bg-signal px-2 py-1 text-sm font-bold text-ink">{t("sample")}</p>}
+          </div>
+          <Arrow />
+        </div>
       </Link>
     </li>
   );
@@ -21,7 +30,7 @@ export function ProjectDrawing({ project, className }: { project: Project; class
   return (
     <IsoAssembly
       className={className}
-      spread={0.6}
+      spread={0.7}
       focus={project.layers.length === 1 ? project.layers[0] : undefined}
     />
   );

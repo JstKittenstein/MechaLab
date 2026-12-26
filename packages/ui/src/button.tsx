@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "quiet";
+type Variant = "primary" | "secondary" | "quiet" | "signal";
 
 const classes = (variant: Variant, extra?: string) =>
   ["ui-button", `ui-button-${variant}`, extra].filter(Boolean).join(" ");

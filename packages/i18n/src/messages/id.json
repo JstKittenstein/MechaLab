@@ -16,6 +16,8 @@
     "contact": "Kontak"
   },
   "hero": {
+    "pause": "Jeda gerak",
+    "play": "Putar gerak",
     "title": "Game Roblox, dirakit bagian demi bagian.",
     "lead": "MechaLab adalah studio pengembangan game independen. Kami merancang dunia, membangun sistem, dan membentuk antarmuka sebagai satu mesin utuh.",
     "secondary": "Lihat yang kami buat",

@@ -19,17 +19,19 @@ export default function Page({ params }: PageProps<"/[locale]/work">) {
   return (
     <>
       <PageIntro title={t("title")} lead={t("lead")} />
-      <Container className="pb-24">
+      <div className="ui-dark">
+      <Container className="ui-section">
         {projects.length === 0 ? (
           <p className="ui-lead">{t("none")}</p>
         ) : (
-          <ul className="grid gap-6 md:grid-cols-2">
+          <ul className="ui-grid">
             {projects.map((p, i) => (
-              <ProjectPreview key={p.slug} project={p} heading="h2" className={i === 0 ? "md:col-span-2" : ""} />
+              <ProjectPreview key={p.slug} project={p} heading="h2" wide={i === 0} className={`col-span-4 ${["md:col-span-12", "md:col-span-7", "md:col-span-5 md:mt-24"][i % 3]}`} />
             ))}
           </ul>
         )}
       </Container>
+      </div>
       <ContactCta />
     </>
   );
