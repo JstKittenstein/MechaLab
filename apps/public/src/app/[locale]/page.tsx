@@ -1,5 +1,5 @@
 import { ButtonLink, Container, Section } from "@repo/ui";
-import { useMessages, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { Arrow } from "@/components/brand";
@@ -9,7 +9,6 @@ import { Machine3D } from "@/components/hero/machine-3d";
 import { ProjectPreview } from "@/components/project-preview";
 import { ServiceList } from "@/components/service-list";
 import { projects } from "@/content/projects";
-import { services } from "@/content/services";
 import { Link } from "@/i18n/navigation";
 
 const workSpans = ["md:col-span-12", "md:col-span-7", "md:col-span-5 md:mt-24"];
@@ -18,9 +17,6 @@ export default function Page({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
   setRequestLocale(locale as "id" | "en");
   const t = useTranslations();
-
-  const messages = useMessages() as unknown as typeof import("@repo/i18n").messages.en;
-  const capabilities = services.flatMap(({ layer }) => messages.services[layer].capabilities.map((c) => ({ c, layer })));
 
   return (
     <>
@@ -43,13 +39,6 @@ export default function Page({ params }: PageProps<"/[locale]">) {
           pause={t("hero.pause")}
           play={t("hero.play")}
         />
-      </div>
-
-      {/* Capability band: slides with the scroll, and is repeated on the service pages for reading. */}
-      <div aria-hidden="true" className="overflow-hidden border-y-2 border-ink bg-signal py-4 text-ink">
-        <div className="ui-band">
-          {capabilities.map(({ c }) => <span key={c} className="text-2xl font-extrabold uppercase [font-stretch:118%]">{c} /</span>)}
-        </div>
       </div>
 
       <Section id="studio" aria-labelledby="studio-title" className="bg-sheet">
