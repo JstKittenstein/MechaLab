@@ -4,7 +4,7 @@ import { useMessages, useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { ContactCta } from "@/components/contact-cta";
-import { IsoAssembly } from "@/components/hero/iso";
+import { Machine3D } from "@/components/hero/machine-3d";
 import { PageIntro } from "@/components/page-intro";
 import { ServiceList } from "@/components/service-list";
 import { pageMetadata } from "@/i18n/metadata";
@@ -20,7 +20,7 @@ export default function Page({ params }: PageProps<"/[locale]/about">) {
 
   return (
     <>
-      <PageIntro title={t("title")} lead={t("lead")} art={<IsoAssembly spread={1.1} className="h-72 w-full md:h-[28rem]" />} />
+      <PageIntro title={t("title")} lead={t("lead")} art={<Machine3D className="h-72 w-full md:h-[28rem]" />} />
       <div className="bg-sheet">
         <Container className="ui-grid ui-section">
           <h2 className="ui-title col-span-4 md:col-span-5">{t("developerTitle")}</h2>

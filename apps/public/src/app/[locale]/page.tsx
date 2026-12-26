@@ -5,7 +5,7 @@ import { use } from "react";
 import { Arrow } from "@/components/brand";
 import { ContactCta } from "@/components/contact-cta";
 import { HeroStory } from "@/components/hero/hero-story";
-import { IsoAssembly } from "@/components/hero/iso";
+import { Machine3D } from "@/components/hero/machine-3d";
 import { ProjectPreview } from "@/components/project-preview";
 import { ServiceList } from "@/components/service-list";
 import { projects } from "@/content/projects";
@@ -55,7 +55,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
       <Section id="studio" aria-labelledby="studio-title" className="bg-sheet">
         <Container className="ui-grid">
           <h2 id="studio-title" className="ui-reveal ui-display col-span-4 md:col-span-10">{t("studio.title")}</h2>
-          <IsoAssembly spread={1.2} className="ui-reveal col-span-4 h-80 w-full md:col-span-5 md:h-[28rem]" />
+          <Machine3D className="ui-reveal col-span-4 h-80 w-full md:col-span-5 md:h-[28rem]" />
           <div className="col-span-4 self-end md:col-span-5 md:col-start-8">
             <p className="ui-heading">{t("studio.lead")}</p>
             <p className="ui-muted mt-5">{t("studio.body")}</p>

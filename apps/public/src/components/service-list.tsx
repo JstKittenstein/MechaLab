@@ -1,6 +1,6 @@
 import { useMessages, useTranslations } from "next-intl";
 import { Arrow } from "@/components/brand";
-import { IsoAssembly } from "@/components/hero/iso";
+import { Machine3D } from "@/components/hero/machine-3d";
 import type { Layer } from "@/components/hero/geometry";
 import { services } from "@/content/services";
 import { Link } from "@/i18n/navigation";
@@ -28,7 +28,7 @@ export function ServiceList({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
               <span className="mt-6 flex justify-end"><Arrow /></span>
             </div>
             <div className="ui-blueprint col-span-4 flex items-center justify-center bg-ink p-4 md:col-span-5 md:col-start-8">
-              <IsoAssembly focus={layer} spread={0.8} className="ui-art h-56 w-full md:h-80" />
+              <Machine3D focus={layer} className="ui-art h-56 w-full md:h-80" />
             </div>
           </Link>
         </li>

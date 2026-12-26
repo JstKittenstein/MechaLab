@@ -27,7 +27,12 @@ const sample = (values: number[], p: number) => {
 };
 
 /** Three layers of a game as one machine. Off-screen and hidden tabs cost nothing. */
-export function createScene(host: HTMLElement, onLost: () => void): AssemblyScene {
+export function createScene(
+  host: HTMLElement,
+  onLost: () => void,
+  /** A fixed exploded view instead of the scroll story. */
+  view?: { focus?: Layer },
+): AssemblyScene {
   const light = window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
   const renderer = new WebGLRenderer({ antialias: !light, alpha: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, light ? 1.25 : 1.5));
@@ -141,10 +146,11 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
     const ease = 1 - Math.exp(-dt * 9);
     progress += (target - progress) * ease;
     turn += (pointer - turn) * ease * 0.5;
-    const at = (key: keyof typeof KEYS) => sample(KEYS[key], progress);
+    const still = { worldS: 1, sysY: 6.6, sysS: 0.85, sysH: 1, uiY: 11.6, uiS: 0.85, camY: 6.4, zoom: 1.15, turn: Math.sin(time * 0.35) * 0.35 };
+    const at = (key: keyof typeof KEYS) => (view ? still[key] : sample(KEYS[key], progress));
     root.rotation.y = turn + at("turn") + Math.sin(time * 0.25) * 0.05;
     const [sysY, sysS, uiY, uiS] = [at("sysY"), at("sysS"), at("uiY"), at("uiS")];
-    const active = progress > 0.12 && progress < 0.86 ? layers[Math.min(2, Math.max(0, Math.round(progress * 4) - 1))] : null;
+    const active = view ? view.focus : progress > 0.12 && progress < 0.86 ? layers[Math.min(2, Math.max(0, Math.round(progress * 4) - 1))] : null;
     rigs.forEach(({ anchor, layer }) => {
       const [px, , pz] = rig[layer].pivot;
       const y = layer === "world" ? 0 : layer === "systems" ? sysY : uiY;
@@ -153,7 +159,7 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
       anchor.scale.set(scale, scale * (layer === "systems" ? at("sysH") : 1), scale);
     });
     spinners.forEach(({ group, speed }) => { group.rotation.y = time * speed + progress * 6; });
-    const linked = progress < 0.85;
+    const linked = view !== undefined || progress < 0.85;
     pulses.forEach(({ rail, dot, offset }) => {
       rail.visible = dot.visible = linked;
       rail.scale.y = uiY;
@@ -203,6 +209,7 @@ export function createScene(host: HTMLElement, onLost: () => void): AssemblyScen
       resources.forEach((r) => r.dispose());
       canvas.removeEventListener("webglcontextlost", lost);
       renderer.dispose();
+      renderer.forceContextLoss();
       canvas.remove();
     },
   };

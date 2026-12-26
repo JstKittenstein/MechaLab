@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { use } from "react";
 import { Arrow } from "@/components/brand";
 import { ContactCta } from "@/components/contact-cta";
-import { IsoAssembly } from "@/components/hero/iso";
+import { Machine3D } from "@/components/hero/machine-3d";
 import { PageIntro } from "@/components/page-intro";
 import { services } from "@/content/services";
 import { pageMetadata } from "@/i18n/metadata";
@@ -36,7 +36,7 @@ export default function Page({ params }: PageProps<"/[locale]/services/[slug]">)
       <PageIntro
         title={t(`${layer}.title`)}
         lead={t(`${layer}.body`)}
-        art={<IsoAssembly focus={layer} spread={0.9} className="h-72 w-full md:h-[30rem]" />}
+        art={<Machine3D focus={layer} className="h-72 w-full md:h-[30rem]" />}
       >
         <Link href={{ pathname: "/contact", query: { service: slug } }} className="ui-button ui-button-signal mt-8">{t("cta")}<Arrow /></Link>
       </PageIntro>
