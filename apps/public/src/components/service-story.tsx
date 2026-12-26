@@ -24,7 +24,9 @@ const tone: Record<Layer, { card: string; accent: string }> = {
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (v: number) => clamp(v) * clamp(v) * (3 - 2 * clamp(v));
-/** Share of the track spent zooming in and out; the panels split what is left. */
+/** In screen heights: a card sliding in from the right, then its story. Must match .ui-story. */
+const ENTER = 0.7, STORY = 3.2;
+/** Share of the story spent zooming in and out; the panels split what is left. */
 const IN = 0.18, OUT = 0.15, PANELS = 3;
 
 export function ServiceStory({ heading, fallback }: { heading: "h2" | "h3"; fallback: ReactNode }) {
@@ -43,6 +45,8 @@ function Story({ slug, layer, heading: Heading }: { slug: string; layer: Layer; 
   const { capabilities, deliverables } = messages.services[layer];
   const track = useRef<HTMLLIElement>(null);
   const view = useRef<HTMLDivElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const model = useRef<HTMLDivElement>(null);
   const overview = useRef<HTMLAnchorElement>(null);
   const panels = useRef<(HTMLDivElement | null)[]>([]);
   const progress = useRef(0);
@@ -59,10 +63,25 @@ function Story({ slug, layer, heading: Heading }: { slug: string; layer: Layer; 
     const update = () => {
       frame = 0;
       const li = track.current!, pin = view.current!;
-      const top = parseFloat(getComputedStyle(pin).top) || 0;
-      const p = clamp((top - li.getBoundingClientRect().top) / (li.offsetHeight - pin.offsetHeight));
+      const vh = pin.offsetHeight;
+      const { top } = li.getBoundingClientRect();
+      // The first card slides in while approaching; later ones slide over the pinned card before them.
+      const enter = smooth(li.previousElementSibling ? -top / (ENTER * vh) : 1 - top / (0.8 * vh));
+      const p = clamp((-top - ENTER * vh) / (STORY * vh));
+      // How far the next card has slid over this one.
+      const covered = li.nextElementSibling ? clamp((-top - (ENTER + STORY) * vh) / (ENTER * vh)) : 0;
+      pin.style.translate = `${((1 - enter) * 100).toFixed(2)}% 0`;
+      pin.style.visibility = enter > 0 ? "visible" : "hidden";
+      pin.style.scale = String(1 - covered * 0.06);
+      pin.style.filter = covered ? `brightness(${1 - covered * 0.3})` : "";
       progress.current = p;
       const zoom = smooth(p / IN) * (1 - smooth((p - (1 - OUT)) / OUT));
+      // As a card, the model is sized and centred to sit inside the dark window.
+      const host = model.current!;
+      const left = 0.56 * pin.offsetWidth, right = card.current!.offsetLeft + card.current!.offsetWidth - 40;
+      const small = Math.min(1, (right - left) / host.offsetWidth);
+      host.style.scale = String(small + (1.05 - small) * zoom);
+      host.style.translate = `${((left + right) / 2 - (host.offsetLeft + host.offsetWidth / 2)) * (1 - zoom)}px 0`;
       pin.style.setProperty("--z", zoom.toFixed(4));
       show(overview.current!, clamp(1 - zoom * 2.5));
       const span = (1 - IN - OUT) / PANELS;
@@ -108,10 +127,12 @@ function Story({ slug, layer, heading: Heading }: { slug: string; layer: Layer; 
   return (
     <li ref={track} className="ui-story">
       <div ref={view} className="ui-story-view">
-        <div className={`ui-story-card border-2 border-ink ${tone[layer].card}`} />
-        <div className="ui-story-screen ui-dark ui-blueprint" />
-        <div className="ui-story-model">
-          <Machine3D focus={layer} solo scrub={scrub} className="h-full w-full" />
+        <div ref={card} className={`ui-story-card border-2 border-ink ${tone[layer].card}`} />
+        {/* The model sits inside the window, so its clip also keeps the model in the box. */}
+        <div className="ui-story-screen ui-dark ui-blueprint">
+          <div ref={model} className="ui-story-model">
+            <Machine3D focus={layer} solo scrub={scrub} className="h-full w-full" />
+          </div>
         </div>
         <Link ref={overview} href={`/services/${slug}`} className={`ui-story-overview ${layer === "systems" ? "text-white" : "text-ink"}`}>
           <Heading className="ui-title">{t(`${layer}.title`)}</Heading>

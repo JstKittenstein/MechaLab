@@ -105,11 +105,14 @@
 
 /* Service story: a card whose dark window grows to fill the screen. --z runs 0 (card) to 1 (zoomed). */
 @layer components {
-  .ui-story { height: 420svh; margin-inline: calc(50% - 50vw); }
-  .ui-story-view { --z: 0; --side: max(var(--gutter), (100vw - 82rem) / 2); position: sticky; top: var(--header); height: calc(100svh - var(--header)); overflow: hidden; }
-  .ui-story-card { position: absolute; inset: 0.5rem var(--side) 1.5rem; }
-  .ui-story-screen { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--z)) * 2.5rem) calc((1 - var(--z)) * (var(--side) + 2.5rem)) calc((1 - var(--z)) * 3.5rem) calc((1 - var(--z)) * 56%)); }
-  .ui-story-model { position: absolute; inset: 0 0 0 44%; pointer-events: none; translate: calc((1 - var(--z)) * (4% - var(--side) / 2)) 0; scale: calc(0.68 + var(--z) * 0.42); }
-  .ui-story-overview { position: absolute; top: 0.5rem; bottom: 1.5rem; left: var(--side); width: calc(54% - var(--side) - 2rem); display: flex; flex-direction: column; justify-content: center; padding-left: 2.5rem; }
-  .ui-story-panel { position: absolute; inset: 0 56% 0 var(--side); display: grid; align-content: center; padding-left: 2.5rem; }
+  /* Each card stays pinned while the next one (pulled up 170svh) slides over it from the right. */
+  .ui-story { height: 560svh; margin-inline: calc(50% - 50vw); pointer-events: none; }
+  .ui-story + .ui-story { margin-top: -170svh; }
+  .ui-story:last-child { height: 490svh; }
+  .ui-story-view { --z: 0; --side: max(var(--gutter), (100vw - 82rem) / 2); position: sticky; top: 0; height: 100svh; overflow: hidden; visibility: hidden; pointer-events: auto; }
+  .ui-story-card { position: absolute; inset: var(--header) var(--side) 1.5rem; }
+  .ui-story-screen { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--z)) * (var(--header) + 2.5rem)) calc((1 - var(--z)) * (var(--side) + 2.5rem)) calc((1 - var(--z)) * 4rem) calc((1 - var(--z)) * 56%)); }
+  .ui-story-model { position: absolute; inset: var(--header) 0 0 44%; pointer-events: none; }
+  .ui-story-overview { position: absolute; top: var(--header); bottom: 1.5rem; left: var(--side); width: calc(54% - var(--side) - 2rem); display: flex; flex-direction: column; justify-content: center; padding-left: 2.5rem; }
+  .ui-story-panel { position: absolute; inset: var(--header) 56% 0 var(--side); display: grid; align-content: center; padding-left: 2.5rem; }
 }
