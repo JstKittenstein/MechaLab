@@ -106,10 +106,10 @@
 /* Service story: a card whose dark window grows to fill the screen. --z runs 0 (card) to 1 (zoomed). */
 @layer components {
   /* Each card stays pinned while the next one (pulled up 170svh) slides over it from the right. */
-  .ui-story { height: 560svh; margin-inline: calc(50% - 50vw); pointer-events: none; }
-  .ui-story + .ui-story { margin-top: -170svh; }
-  .ui-story:last-child { height: 490svh; }
-  .ui-story-view { --z: 0; --side: max(var(--gutter), (100vw - 82rem) / 2); position: sticky; top: 0; height: 100svh; overflow: hidden; visibility: hidden; pointer-events: auto; }
+  .ui-story { height: 560lvh; margin-inline: calc(50% - 50vw); pointer-events: none; }
+  .ui-story + .ui-story { margin-top: -170lvh; }
+  .ui-story:last-child { height: 490lvh; }
+  .ui-story-view { --z: 0; --bar: calc(100lvh - 100dvh); --side: max(var(--gutter), (100vw - 82rem) / 2); position: sticky; top: 0; height: 100lvh; overflow: hidden; visibility: hidden; pointer-events: auto; }
   .ui-story-card { position: absolute; inset: var(--header) var(--side) 1.5rem; }
   .ui-story-screen { position: absolute; inset: 0; clip-path: inset(calc((1 - var(--z)) * (var(--header) + 2.5rem)) calc((1 - var(--z)) * (var(--side) + 2.5rem)) calc((1 - var(--z)) * 4rem) calc((1 - var(--z)) * 56%)); }
   .ui-story-model { position: absolute; inset: var(--header) 0 0 44%; pointer-events: none; }
@@ -117,12 +117,12 @@
   .ui-story-panel { position: absolute; inset: var(--header) 56% 0 var(--side); display: grid; align-content: center; padding-left: 2.5rem; }
   /* Phones: text on top, model window below; zoomed, the model is on top and the story below. */
   @media (width < 64rem) {
-    .ui-story-card { inset: var(--header) var(--side) 1rem; }
-    .ui-story-screen { clip-path: inset(calc((1 - var(--z)) * 56%) calc((1 - var(--z)) * (var(--side) + 1rem)) calc((1 - var(--z)) * 2rem)); }
+    .ui-story-card { inset: var(--header) var(--side) calc(1rem + var(--bar)); }
+    .ui-story-screen { clip-path: inset(calc((1 - var(--z)) * 56%) calc((1 - var(--z)) * (var(--side) + 1rem)) calc((1 - var(--z)) * (2rem + var(--bar)))); }
     .ui-story-model { inset: var(--header) 0 52% 0; }
     .ui-story-overview { left: var(--side); right: var(--side); width: auto; bottom: 44%; padding: 0 1.25rem; }
     .ui-story-overview ul, .ui-story-overview > span:last-child { display: none; }
-    .ui-story-panel { inset: 46% var(--side) 1rem; padding: 0 0.5rem; align-content: start; }
+    .ui-story-panel { inset: 46% var(--side) calc(1rem + var(--bar)); padding: 0 0.5rem; align-content: start; }
     .ui-story-panel .ui-lead { font-size: 1rem; }
     .ui-story-panel li.ui-lead { padding-block: 0.4rem; }
     .ui-story-panel ul, .ui-story-panel .ui-button { margin-top: 0.75rem; }
