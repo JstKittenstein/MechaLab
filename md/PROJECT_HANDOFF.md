@@ -2,6 +2,13 @@
 
 Read this first, then `PROJECT_TECHNICAL_OVERVIEW.md`, `PROJECT_SETUP_GUIDE.md`, `PROJECT_FILE_INVENTORY.md`. Inspect the code before changing it.
 
+## Current business decision (Phase 4)
+All inquiries, quotations, payments and progress are handled by hand over Discord and TikTok.
+No online ordering, payments, client dashboard or tracker is to be built; this overrides the older brief below.
+- Channels live in `apps/public/src/config/site.ts`. Discord has no URL yet, so visitors copy the username
+- The inquiry form (`components/inquiry-form.tsx`, `lib/inquiry.ts`) is kept but no longer shown
+- The database work is applied to `MechaLab-SG` and is currently unused by the public site
+
 ## Purpose and requirements
 A personal Roblox development service website for Indonesian and international clients.
 - Public website and client dashboard; separate admin dashboard; shared Supabase backend

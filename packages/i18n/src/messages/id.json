@@ -138,11 +138,40 @@
   },
   "contact": {
     "title": "Punya ide game?",
-    "lead": "Catat idenya, untuk siapa, dan kapan Anda berharap merilisnya. Itu sudah cukup untuk memulai obrolan.",
-    "action": "Buka halaman kontak",
-    "pending": "Email dan media sosial belum dibuka.",
-    "pageTitle": "Ceritakan game Anda",
-    "direct": "Cara lain menghubungi"
+    "lead": "Hubungi MechaLab lewat Discord atau TikTok. Pertanyaan, penawaran, pembayaran, dan progres semuanya diurus langsung di sana.",
+    "action": "Chat untuk order",
+    "pageTitle": "Order lewat chat",
+    "direct": "Pilih tempat chat",
+    "openDiscord": "Buka Discord",
+    "openTiktok": "Kirim pesan di TikTok",
+    "copy": "Salin username Discord",
+    "copied": "Username disalin",
+    "copyFailed": "Gagal menyalin. Pilih username di atas lalu salin.",
+    "newTab": "(terbuka di tab baru)",
+    "prepare": "Yang perlu disiapkan",
+    "prepareNote": "Jawaban kasar tidak apa-apa. Balasan pertama jadi lebih berguna.",
+    "brief": {
+      "service": {
+        "title": "Layanan yang dibutuhkan",
+        "body": "Pembuatan dunia, sistem permainan, antarmuka game, atau lainnya"
+      },
+      "project": {
+        "title": "Deskripsi proyek",
+        "body": "Game seperti apa dan apa yang ingin dibuat"
+      },
+      "budget": {
+        "title": "Anggaran",
+        "body": "Kisaran yang Anda rencanakan, dalam Rupiah"
+      },
+      "deadline": {
+        "title": "Tenggat waktu",
+        "body": "Kapan Anda berharap selesai"
+      },
+      "references": {
+        "title": "Referensi",
+        "body": "Game, gambar, atau video yang mirip dengan keinginan Anda"
+      }
+    }
   },
   "footer": {
     "label": "Kaki halaman",

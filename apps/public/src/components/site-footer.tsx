@@ -1,7 +1,7 @@
 import { Container } from "@repo/ui";
 import { useTranslations } from "next-intl";
 import { BrandMark } from "@/components/brand";
-import { sections } from "@/config/site";
+import { contactChannels, sections } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
 export function SiteFooter() {
@@ -12,6 +12,10 @@ export function SiteFooter() {
         <div className="col-span-4 md:col-span-5">
           <BrandMark className="size-14" />
           <p className="ui-heading mt-6 max-w-[16ch]">{t("footer.line")}</p>
+          <ul className="mt-6 flex flex-wrap gap-x-8">
+            <li><Link href="/contact" className="ui-navlink">Discord {contactChannels.discord.handle}</Link></li>
+            <li><a href={contactChannels.tiktok.url} target="_blank" rel="noopener noreferrer" className="ui-navlink">TikTok {contactChannels.tiktok.handle}<span className="sr-only"> {t("contact.newTab")}</span></a></li>
+          </ul>
         </div>
         <nav aria-label={t("footer.label")} className="col-span-4 md:col-span-4 md:col-start-8">
           <ul>

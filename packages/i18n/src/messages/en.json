@@ -138,11 +138,40 @@
   },
   "contact": {
     "title": "Have a game in mind?",
-    "lead": "Note down the idea, who it is for and when you hope to launch. That is enough to start a conversation.",
-    "action": "Go to contact page",
-    "pending": "Email and social links are not open yet.",
-    "pageTitle": "Tell us about your game",
-    "direct": "Other ways to reach us"
+    "lead": "Message MechaLab on Discord or TikTok. Questions, quotes, payment and progress are all handled there, person to person.",
+    "action": "Chat to order",
+    "pageTitle": "Order through chat",
+    "direct": "Choose where to chat",
+    "openDiscord": "Open Discord",
+    "openTiktok": "Message on TikTok",
+    "copy": "Copy Discord username",
+    "copied": "Username copied",
+    "copyFailed": "Could not copy. Select the username above and copy it.",
+    "newTab": "(opens in a new tab)",
+    "prepare": "What to prepare",
+    "prepareNote": "Rough answers are fine. They make the first reply more useful.",
+    "brief": {
+      "service": {
+        "title": "Service needed",
+        "body": "World building, gameplay systems, game interface, or something else"
+      },
+      "project": {
+        "title": "Project description",
+        "body": "What the game is and what you want built"
+      },
+      "budget": {
+        "title": "Budget",
+        "body": "The range you have in mind, in IDR"
+      },
+      "deadline": {
+        "title": "Deadline",
+        "body": "When you hope to have it"
+      },
+      "references": {
+        "title": "References",
+        "body": "Games, images or videos close to what you want"
+      }
+    }
   },
   "footer": {
     "label": "Footer",
