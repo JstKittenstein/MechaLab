@@ -42,6 +42,7 @@ Upload to a **new branch**, open the Vercel preview, check it, then merge into `
 
 ## What happens by itself
 - The card, the detail page (`/id/work/<slug>` and `/en/work/<slug>`) and previous/next links appear.
+- On the Works page it lands in the Maps, Systems or Games section, according to `category`.
 - The three sample entries disappear once you add one real project.
 - A `map` card opens a popup with "View project details", plus "Visit map" when `mapUrl` is set.
 

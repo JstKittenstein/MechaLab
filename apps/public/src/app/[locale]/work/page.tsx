@@ -13,6 +13,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/work">):
   return pageMetadata((await params).locale, "work.title", hasRealProjects ? "work.leadReal" : "work.lead");
 }
 
+/** Section order on the page. Projects are placed by their `category`. */
+const sections = ["map", "system", "game"] as const;
+
 export default function Page({ params }: PageProps<"/[locale]/work">) {
   setRequestLocale(use(params).locale as "id" | "en");
   const t = useTranslations("work");
@@ -20,17 +23,24 @@ export default function Page({ params }: PageProps<"/[locale]/work">) {
     <>
       <PageIntro title={t("title")} lead={t(hasRealProjects ? "leadReal" : "lead")} />
       <div className="ui-dark">
-      <Container className="ui-section">
-        {projects.length === 0 ? (
-          <p className="ui-lead">{t("none")}</p>
-        ) : (
-          <ul className="ui-grid">
-            {projects.map((p, i) => (
-              <ProjectPreview key={p.slug} project={p} heading="h2" wide={i === 0} className={`col-span-4 ${["md:col-span-12", "md:col-span-7", "md:col-span-5 md:mt-24"][i % 3]}`} />
-            ))}
-          </ul>
-        )}
-      </Container>
+        {sections.map((category) => {
+          const list = projects.filter((p) => p.category === category);
+          return (
+            <section key={category} id={category} aria-labelledby={`${category}-title`} className="border-t-2 border-[var(--rule)]">
+              <Container className="ui-section">
+                <h2 id={`${category}-title`} className="ui-title">{t(`sections.${category}.title`)}</h2>
+                <p className="ui-lead ui-muted mt-4">{t(`sections.${category}.lead`)}</p>
+                {list.length === 0 ? (
+                  <p className="ui-muted mt-10 border border-[var(--rule)] p-6">{t("none")}</p>
+                ) : (
+                  <ul className="ui-grid mt-10">
+                    {list.map((p) => <ProjectPreview key={p.slug} project={p} className="col-span-4 md:col-span-6" />)}
+                  </ul>
+                )}
+              </Container>
+            </section>
+          );
+        })}
       </div>
       <ContactCta />
     </>

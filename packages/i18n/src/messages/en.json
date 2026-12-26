@@ -104,6 +104,7 @@
     "others": "Other services"
   },
   "work": {
+    "sections": {"map": {"title": "Maps", "lead": "Roblox maps and environments."}, "system": {"title": "Systems", "lead": "Scripting, gameplay mechanics, UI systems and other technical work."}, "game": {"title": "Games", "lead": "Complete Roblox games and game projects."}},
     "title": "Selected work",
     "lead": "No real projects are published yet. The entries below are samples that show how they will appear.",
     "sample": "Sample, not a real project",

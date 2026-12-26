@@ -104,6 +104,7 @@
     "others": "Layanan lain"
   },
   "work": {
+    "sections": {"map": {"title": "Map", "lead": "Peta dan lingkungan Roblox."}, "system": {"title": "Sistem", "lead": "Scripting, mekanik permainan, sistem UI, dan implementasi teknis lainnya."}, "game": {"title": "Game", "lead": "Game Roblox lengkap dan proyek game."}},
     "title": "Karya pilihan",
     "lead": "Belum ada proyek nyata yang dipublikasikan. Entri di bawah adalah contoh tampilan.",
     "sample": "Contoh, bukan proyek nyata",
