@@ -60,6 +60,8 @@ export function HeroStory({ intro, stages, final, labels, caption }: Props) {
         if (badge.current.textContent !== next) badge.current.textContent = next;
         badge.current.style.visibility = next ? "visible" : "hidden";
       }
+      // On the opening stage the fade ends above the headline, then drops as the text makes room.
+      host.current?.style.setProperty("--lift", `${(7 * Math.max(0, 1 - p / 0.2)).toFixed(2)}rem`);
       scene.current?.setProgress(p);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -108,9 +110,10 @@ export function HeroStory({ intro, stages, final, labels, caption }: Props) {
         </div>
         {live && (
           <div className="relative min-h-0 flex-1">
-            <div ref={host} className="absolute inset-0" />
+            {/* Phones: the canvas runs on behind the top of the text and fades out, so the model never ends in a hard edge. */}
+            <div ref={host} className="absolute inset-0 max-lg:-bottom-28 max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_2.5rem,black_calc(100%_-_6rem_-_var(--lift,7rem)),transparent_calc(100%_-_var(--lift,7rem)))]" />
             {/* Says which layer is on screen; filled while scrolling, hidden on the opening and closing stages. */}
-            <p ref={badge} aria-live="polite" className="absolute bottom-2 right-2 bg-coal px-3 py-2 text-sm font-semibold" style={{ visibility: "hidden" }} />
+            <p ref={badge} aria-live="polite" className="absolute right-2 top-2 bg-coal lg:bottom-2 lg:top-auto px-3 py-2 text-sm font-semibold" style={{ visibility: "hidden" }} />
           </div>
         )}
       </div>
