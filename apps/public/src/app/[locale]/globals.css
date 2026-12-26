@@ -6,6 +6,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1rem); }
+  /* Full-bleed story sections must not add a sideways scrollbar. */
+  body { overflow-x: clip; }
   body { background: var(--surface); color: var(--text); font-family: var(--font-sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
   /* The header floats, so each page's opening section makes room for it. */
   #main > .ui-page > :first-child { padding-top: var(--header); }

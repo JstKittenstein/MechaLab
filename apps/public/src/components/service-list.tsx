@@ -1,6 +1,7 @@
 import { useMessages, useTranslations } from "next-intl";
 import { ArchiveStack } from "@/components/archive-stack";
 import { Arrow } from "@/components/brand";
+import { ServiceStory } from "@/components/service-story";
 import { Tilt } from "@/components/tilt";
 import { Machine3D } from "@/components/hero/machine-3d";
 import type { Layer } from "@/components/hero/geometry";
@@ -16,7 +17,8 @@ const tone: Record<Layer, string> = {
 export function ServiceList({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   const t = useTranslations("services");
   const messages = useMessages() as unknown as typeof import("@repo/i18n").messages.en;
-  return (
+  // Small screens and reduced motion keep the plain stacked cards.
+  const cards = (
     <ArchiveStack>
       {services.map(({ slug, layer }) => (
         <li key={slug}>
@@ -41,4 +43,5 @@ export function ServiceList({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
       ))}
     </ArchiveStack>
   );
+  return <ServiceStory heading={Heading} fallback={cards} />;
 }

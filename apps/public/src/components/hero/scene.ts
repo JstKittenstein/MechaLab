@@ -32,7 +32,8 @@ export function createScene(
   onLost: () => void,
   /** A fixed exploded view instead of the scroll story. */
   /** solo shows only the focused layer, assembled piece by piece as it scrolls into view. */
-  view?: { focus?: Layer; solo?: boolean },
+  /** scrub (0 to 1) lets scrolling pull the solo layer apart, enlarge it and put it back. */
+  view?: { focus?: Layer; solo?: boolean; scrub?: () => number },
 ): AssemblyScene {
   const light = window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
   const renderer = new WebGLRenderer({ antialias: !light, alpha: true, powerPreference: "low-power" });
@@ -186,16 +187,21 @@ export function createScene(
     camera.zoom = at("zoom");
     camera.updateProjectionMatrix();
     if (solo) {
-      const built = assemble();
+      const scrub = view?.scrub?.();
+      // With scrub the model starts whole; otherwise it assembles as it enters the screen.
+      const built = scrub === undefined ? assemble() : 1;
+      const p = scrub ?? 0;
+      const apart = Math.sin(Math.PI * Math.min(1, Math.max(0, (p - 0.18) / 0.67))) ** 0.6 || 0;
+      if (scrub !== undefined) pieces.forEach(({ piece, y }, i) => { piece.position.y = y + apart * (y * 1.5 + (i % 4) * 0.3); });
       rigs.forEach(({ anchor, layer }) => {
         anchor.visible = layer === solo;
         anchor.position.y = 0;
         anchor.scale.setScalar(1);
       });
       pulses.forEach(({ rail, dot }) => { rail.visible = dot.visible = false; });
-      root.rotation.y = (1 - built) * -1.2 + Math.sin(time * 0.4) * 0.3 + turn;
-      camera.position.y = 34.6;
-      camera.zoom = Math.min(2, camera.right / 4.8);
+      root.rotation.y = (1 - built) * -1.2 + Math.sin(time * 0.4) * 0.15 + turn + p * 2.4 - (scrub === undefined ? 0 : 1.2);
+      camera.position.y = 34.6 + apart * 1.5;
+      camera.zoom = Math.min(2, camera.right / 4.8) * (1 - apart * 0.12);
       camera.updateProjectionMatrix();
     }
     renderer.render(scene, camera);
