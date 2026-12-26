@@ -38,7 +38,7 @@
   --gutter: clamp(1rem, 4vw, 3.5rem);
   --section-space: clamp(4.5rem, 11vw, 10rem);
   --notch: 0.9rem;
-  --header: 4.5rem;
+  --header: 4.75rem;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration: 220ms;
 }
