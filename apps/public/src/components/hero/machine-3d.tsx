@@ -6,7 +6,7 @@ import { MachineFallback } from "./machine-fallback";
 import type { AssemblyScene } from "./scene";
 
 /** Exploded 3D model for content sections. Holds a WebGL context only while near the screen. */
-export function Machine3D({ focus, className = "" }: { focus?: Layer; className?: string }) {
+export function Machine3D({ focus, solo = false, className = "" }: { focus?: Layer; solo?: boolean; className?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
 
@@ -26,7 +26,7 @@ export function Machine3D({ focus, className = "" }: { focus?: Layer; className?
       import("./scene")
         .then(({ createScene }) => {
           if (gone || !near || scene) return;
-          scene = createScene(el, stop, { focus });
+          scene = createScene(el, stop, { focus, solo });
           scene.setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
           setLive(true);
         })
@@ -38,7 +38,7 @@ export function Machine3D({ focus, className = "" }: { focus?: Layer; className?
       io.disconnect();
       scene?.dispose();
     };
-  }, [focus]);
+  }, [focus, solo]);
 
   return (
     <div ref={host} aria-hidden="true" className={`relative ${className}`}>

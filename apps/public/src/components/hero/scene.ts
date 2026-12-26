@@ -31,7 +31,8 @@ export function createScene(
   host: HTMLElement,
   onLost: () => void,
   /** A fixed exploded view instead of the scroll story. */
-  view?: { focus?: Layer },
+  /** solo shows only the focused layer, assembled piece by piece as it scrolls into view. */
+  view?: { focus?: Layer; solo?: boolean },
 ): AssemblyScene {
   const light = window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
   const renderer = new WebGLRenderer({ antialias: !light, alpha: true, powerPreference: "low-power" });
@@ -135,6 +136,20 @@ export function createScene(
   let progress = 0, target = 0, turn = 0, pointer = 0, frame = 0, visible = true, playing = true;
   let time = 0, last = 0;
 
+  // Each piece of the solo layer remembers where it lands.
+  const solo = view?.solo ? view.focus : undefined;
+  const pieces = solo ? rigs[layers.indexOf(solo)]!.content.children.map((piece) => ({ piece, y: piece.position.y })) : [];
+  const assemble = () => {
+    const viewport = window.innerHeight;
+    const built = playing ? Math.min(1, Math.max(0, (viewport - host.getBoundingClientRect().top) / (viewport * 0.7))) : 1;
+    pieces.forEach(({ piece, y }, i) => {
+      const t = Math.min(1, Math.max(0, (built - (i / pieces.length) * 0.7) / 0.3));
+      piece.visible = t > 0;
+      piece.position.y = y + (1 - t) ** 3 * 5;
+    });
+    return built;
+  };
+
   const draw = (now: number) => {
     frame = 0;
     if (!visible) return;
@@ -170,6 +185,19 @@ export function createScene(
     camera.position.y = at("camY") + 33.4;
     camera.zoom = at("zoom");
     camera.updateProjectionMatrix();
+    if (solo) {
+      const built = assemble();
+      rigs.forEach(({ anchor, layer }) => {
+        anchor.visible = layer === solo;
+        anchor.position.y = 0;
+        anchor.scale.setScalar(1);
+      });
+      pulses.forEach(({ rail, dot }) => { rail.visible = dot.visible = false; });
+      root.rotation.y = (1 - built) * -1.2 + Math.sin(time * 0.4) * 0.3 + turn;
+      camera.position.y = 34.6;
+      camera.zoom = Math.min(2, camera.right / 4.8);
+      camera.updateProjectionMatrix();
+    }
     renderer.render(scene, camera);
     if (playing || Math.abs(target - progress) > 0.001 || Math.abs(pointer - turn) > 0.001) invalidate();
     else last = 0;
