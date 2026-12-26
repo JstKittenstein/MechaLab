@@ -21,6 +21,8 @@ type Entry = {
   mapUrl?: `https://www.roblox.com/${string}`;
   /** Featured projects appear on the homepage. */
   featured?: boolean;
+  /** Still being built. */
+  unfinished?: boolean;
   /** Lower numbers come first; entries without one keep their order in this file, after numbered ones. */
   order?: number;
   /** true = placeholder, not real work. Samples disappear once one real project exists. */
@@ -87,6 +89,40 @@ const entries: readonly Entry[] = [
       { file: "exterior.jpg", alt: { id: "Tampak luar Syndicate Mart", en: "Syndicate Mart exterior" } },
       { file: "stage-side.jpg", alt: { id: "Panggung dari samping", en: "Stage from the side" } },
       { file: "neon-portal.jpg", alt: { id: "Teks neon dalam bingkai bundar", en: "Neon text in a round frame" } },
+    ],
+  },
+  {
+    slug: "nivora-gallery",
+    category: "game",
+    layers: ["world"],
+    unfinished: true,
+    mapUrl: "https://www.roblox.com/share?code=ca9c2be608f5b34d98c004401cd23b8a&type=ExperienceDetails&stamp=1798279768510",
+    text: {
+      id: { title: "Nivora Gallery", summary: "Map studio foto penuh warna dengan suasana pastel yang imut.", body: "Nivora Gallery adalah map untuk foto-foto: deretan bangunan warna-warni berisi studio, kedai es krim, kafe, dan kedai ramen, ditambah pohon sakura berlentera pink dan jalan berlampu dengan latar gunung. Tiap sudutnya dirancang sebagai spot foto. Map ini masih dikerjakan.", features: ["Studio foto", "Kedai es krim, kafe, dan ramen", "Spot pohon sakura", "Jalan berlampu berlatar gunung"] },
+      en: { title: "Nivora Gallery", summary: "A colourful photo studio map with a cute pastel mood.", body: "Nivora Gallery is made for taking pictures: a row of colourful buildings with a studio, ice cream shop, café and ramen stall, plus a cherry blossom tree ringed with pink lanterns and a lamp-lit street below a mountain. Each corner is meant to be a photo spot. The map is still in progress.", features: ["Photo studio", "Ice cream, café and ramen shops", "Cherry blossom spot", "Lamp-lit street with a mountain view"] },
+    },
+    gallery: [
+      { file: "ice-cream.jpg", alt: { id: "Toko es krim dan studio foto", en: "Ice cream shop and photo studio" } },
+      { file: "shops.jpg", alt: { id: "Deretan toko dan pohon sakura", en: "Shopfronts and a cherry blossom tree" } },
+      { file: "street.jpg", alt: { id: "Jalan utama berlatar gunung", en: "Main street with a mountain backdrop" } },
+      { file: "back-lot.jpg", alt: { id: "Sudut belakang dengan api unggun", en: "Back lot with a fire" } },
+    ],
+  },
+  {
+    slug: "rosia-bar",
+    category: "game",
+    layers: ["world"],
+    unfinished: true,
+    mapUrl: "https://www.roblox.com/share?code=e83500c575c37a489cb57c78a41505b7&type=ExperienceDetails&stamp=1798279788624",
+    text: {
+      id: { title: "Rosia Bar", summary: "Club elegan bernuansa maroon dan emas.", body: "Rosia Bar mengambil gaya Eropa klasik yang dekat dengan arsitektur Renaisans Italia: fasad simetris, jendela lengkung bertirai merah, pilar batu, kubah, dan lantai kotak-kotak. Di dalamnya ada meja DJ, lampu gantung, sofa melengkung, dan lantai mezanin untuk memandang ke aula. Map ini masih dikerjakan.", features: ["Meja DJ", "Aula dengan lampu gantung", "Mezanin dengan sofa", "Fasad bergaya klasik berkubah"] },
+      en: { title: "Rosia Bar", summary: "An elegant maroon and gold club.", body: "Rosia Bar takes a classic European look close to Italian Renaissance architecture: a symmetrical facade, arched windows with red drapes, stone pilasters, a dome and chequered floors. Inside are a DJ booth, a chandelier, curved sofas and a mezzanine overlooking the hall. The map is still in progress.", features: ["DJ booth", "Chandelier hall", "Mezzanine seating", "Classical domed facade"] },
+    },
+    gallery: [
+      { file: "exterior.jpg", alt: { id: "Tampak depan Rosia Bar", en: "Rosia Bar facade" } },
+      { file: "main-hall.jpg", alt: { id: "Aula utama dengan lampu gantung", en: "Main hall with a chandelier" } },
+      { file: "dj-booth.jpg", alt: { id: "Meja DJ", en: "DJ booth" } },
+      { file: "mezzanine.jpg", alt: { id: "Lantai atas dengan sofa", en: "Upper floor with sofas" } },
     ],
   },
   {

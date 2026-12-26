@@ -70,7 +70,7 @@ export default function Page({ params }: PageProps<"/[locale]/work/[slug]">) {
             <dt className="ui-muted">{t("work.type")}</dt>
             <dd className="font-semibold">{t(`work.category.${project.category}`)}</dd>
             <dt className="ui-muted mt-5">{t("work.status")}</dt>
-            <dd className="font-semibold">{project.sample ? t("work.sample") : t("work.published")}</dd>
+            <dd className="font-semibold">{project.sample ? t("work.sample") : project.unfinished ? t("work.unfinished") : t("work.published")}</dd>
             <dt className="ui-muted mt-5">{t("work.scope")}</dt>
             {services.filter((s) => project.layers.includes(s.layer)).map((s) => (
               <dd key={s.slug}>

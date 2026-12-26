@@ -29,6 +29,7 @@ export function ProjectPreview({ project, className = "", heading: Heading = "h3
           <p className="ui-muted text-sm font-semibold">{t(`category.${project.category}`)}</p>
           <Heading className="ui-heading">{text.title}</Heading>
           <p className="ui-muted mt-2">{text.summary}</p>
+          {project.unfinished && <p className="mt-3 w-fit bg-signal px-2 py-1 text-sm font-bold text-ink">{t("unfinished")}</p>}
           {project.sample && <p className="mt-3 w-fit bg-signal px-2 py-1 text-sm font-bold text-ink">{t("sample")}</p>}
         </div>
         <Arrow />
