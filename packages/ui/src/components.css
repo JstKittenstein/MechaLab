@@ -55,7 +55,7 @@
 
   .ui-frame { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--color-coal); border: 1px solid #343945; transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease); }
   .ui-frame::before { content: ""; position: absolute; top: -1px; right: -1px; width: 3.5rem; height: 3.5rem; background: var(--color-cobalt); clip-path: polygon(0 0, 100% 0, 100% 100%); }
-  .ui-frame:is(:hover, :focus-visible) { border-color: var(--color-signal); background: #20242e; }
+  .ui-frame:is(:hover, :focus-visible, :focus-within) { border-color: var(--color-signal); background: #20242e; }
 
   /* Service panels stack over each other while scrolling on large screens. */
   @media (min-width: 64rem) and (min-height: 46rem) {
@@ -76,7 +76,7 @@
     .ui-arrow { transition: translate var(--duration) var(--ease); }
     :is(a, button):is(:hover, :focus-visible) .ui-arrow { translate: 0.35rem 0; }
     .ui-art { transition: translate 500ms var(--ease), scale 500ms var(--ease); }
-    :is(a):is(:hover, :focus-visible) .ui-art { translate: 0 -0.6rem; scale: 1.05; }
+    :is(a:hover, a:focus-visible, .ui-frame:hover, .ui-frame:focus-within) .ui-art { translate: 0 -0.6rem; scale: 1.05; }
     .ui-button[aria-busy="true"]::before { content: ""; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ui-spin 700ms linear infinite; }
     @supports (animation-timeline: view()) {
       @media screen {

@@ -9,6 +9,10 @@ No online ordering, payments, client dashboard or tracker is to be built; this o
 - The inquiry form (`components/inquiry-form.tsx`, `lib/inquiry.ts`) is kept but no longer shown
 - The database work is applied to `MechaLab-SG` and is currently unused by the public site
 
+## Portfolio content
+Projects and their ID/EN text live in `apps/public/src/content/projects.ts` (instructions at the top).
+All three entries are still labelled samples. `category: "map"` cards open a choice dialog.
+
 ## Purpose and requirements
 A personal Roblox development service website for Indonesian and international clients.
 - Public website and client dashboard; separate admin dashboard; shared Supabase backend

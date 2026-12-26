@@ -118,23 +118,21 @@
     "next": "Next",
     "all": "View all work",
     "none": "No projects have been published yet.",
-    "items": {
-      "games": {
-        "title": "Game experience sample",
-        "summary": "Where a complete game will be presented.",
-        "body": "A real entry will explain the idea, the player loop, what was built and what was learned."
-      },
-      "worlds": {
-        "title": "World sample",
-        "summary": "Where a map or environment will be presented.",
-        "body": "A real entry will show the layout, the atmosphere and how players move through it."
-      },
-      "systems": {
-        "title": "System sample",
-        "summary": "Where a gameplay system will be presented.",
-        "body": "A real entry will explain the problem, how the system behaves and how it was tested."
-      }
-    }
+    "category": {
+      "game": "Game",
+      "map": "Map",
+      "system": "System"
+    },
+    "type": "Type",
+    "features": "Features",
+    "gallery": "Screenshots",
+    "noShots": "Screenshots have not been added yet.",
+    "choose": "{title}: choose an action",
+    "visit": "Visit map",
+    "details": "View project details",
+    "close": "Close",
+    "newTab": "(opens in a new tab)",
+    "noLink": "The Roblox link for this map is not available yet."
   },
   "contact": {
     "title": "Have a game in mind?",

@@ -118,23 +118,21 @@
     "next": "Berikutnya",
     "all": "Lihat semua karya",
     "none": "Belum ada proyek yang dipublikasikan.",
-    "items": {
-      "games": {
-        "title": "Contoh pengalaman game",
-        "summary": "Tempat sebuah game utuh akan ditampilkan.",
-        "body": "Entri nyata akan menjelaskan ide, alur pemain, apa yang dibangun, dan pelajarannya."
-      },
-      "worlds": {
-        "title": "Contoh dunia",
-        "summary": "Tempat peta atau lingkungan akan ditampilkan.",
-        "body": "Entri nyata akan menunjukkan tata letak, suasana, dan cara pemain menjelajahinya."
-      },
-      "systems": {
-        "title": "Contoh sistem",
-        "summary": "Tempat sistem permainan akan ditampilkan.",
-        "body": "Entri nyata akan menjelaskan masalahnya, perilaku sistem, dan cara mengujinya."
-      }
-    }
+    "category": {
+      "game": "Game",
+      "map": "Peta",
+      "system": "Sistem"
+    },
+    "type": "Jenis",
+    "features": "Fitur",
+    "gallery": "Tangkapan layar",
+    "noShots": "Tangkapan layar belum ditambahkan.",
+    "choose": "{title}: pilih tindakan",
+    "visit": "Kunjungi map",
+    "details": "Lihat detail proyek",
+    "close": "Tutup",
+    "newTab": "(terbuka di tab baru)",
+    "noLink": "Link Roblox untuk peta ini belum tersedia."
   },
   "contact": {
     "title": "Punya ide game?",

@@ -1,27 +1,49 @@
-import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import { Arrow } from "@/components/brand";
 import { IsoAssembly } from "@/components/hero/iso";
+import { MapActions } from "@/components/map-actions";
 import type { Project } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 
 export function ProjectPreview({ project, className = "", heading: Heading = "h3", wide = false }:
   { project: Project; className?: string; heading?: "h2" | "h3"; wide?: boolean }) {
   const t = useTranslations("work");
+  const locale = useLocale() as "id" | "en";
+  const text = project.text[locale];
+  const height = wide ? "h-64 md:h-[32rem]" : "h-56 md:h-80";
+
+  const card = (
+    <>
+      <div className={project.thumbnail ? "overflow-hidden border-b border-[var(--rule)]" : "ui-blueprint border-b border-[var(--rule)] p-6"}>
+        {project.thumbnail ? (
+          <Image {...project.thumbnail} alt="" sizes="(min-width: 48rem) 60vw, 100vw" className={`ui-art w-full object-cover ${height}`} />
+        ) : (
+          <ProjectDrawing project={project} className={`ui-art w-full ${height}`} />
+        )}
+      </div>
+      <div className="flex flex-1 items-end justify-between gap-4 p-6">
+        <div>
+          <p className="ui-muted text-sm font-semibold">{t(`category.${project.category}`)}</p>
+          <Heading className="ui-heading">{text.title}</Heading>
+          <p className="ui-muted mt-2">{text.summary}</p>
+          {project.sample && <p className="mt-3 w-fit bg-signal px-2 py-1 text-sm font-bold text-ink">{t("sample")}</p>}
+        </div>
+        <Arrow />
+      </div>
+    </>
+  );
+
   return (
     <li className={`ui-reveal ${className}`}>
-      <Link href={`/work/${project.slug}`} className="ui-frame ui-dark">
-        <div className="ui-blueprint border-b border-[var(--rule)] p-6">
-          <ProjectDrawing project={project} className={`ui-art w-full ${wide ? "h-64 md:h-[32rem]" : "h-56 md:h-80"}`} />
+      {project.category === "map" ? (
+        <div className="ui-frame ui-dark">
+          {card}
+          <MapActions slug={project.slug} title={text.title} mapUrl={project.mapUrl} />
         </div>
-        <div className="flex flex-1 items-end justify-between gap-4 p-6">
-          <div>
-            <Heading className="ui-heading">{t(`items.${project.key}.title`)}</Heading>
-            <p className="ui-muted mt-2">{t(`items.${project.key}.summary`)}</p>
-            {project.sample && <p className="mt-3 w-fit bg-signal px-2 py-1 text-sm font-bold text-ink">{t("sample")}</p>}
-          </div>
-          <Arrow />
-        </div>
-      </Link>
+      ) : (
+        <Link href={`/work/${project.slug}`} className="ui-frame ui-dark">{card}</Link>
+      )}
     </li>
   );
 }
