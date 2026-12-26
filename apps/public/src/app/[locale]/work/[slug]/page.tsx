@@ -50,7 +50,7 @@ export default function Page({ params }: PageProps<"/[locale]/work/[slug]">) {
         {project.sample && <p className="mt-6 w-fit bg-signal px-4 py-2 font-bold text-ink">{t("work.sampleNote")}</p>}
         {project.mapUrl && (
           <a href={project.mapUrl} target="_blank" rel="noopener noreferrer" className="ui-button ui-button-signal mt-8">
-            {t("work.visit")}<span className="sr-only">{t("work.newTab")}</span><Arrow />
+            {t(project.category === "game" ? "work.play" : "work.visit")}<span className="sr-only">{t("work.newTab")}</span><Arrow />
           </a>
         )}
       </PageIntro>

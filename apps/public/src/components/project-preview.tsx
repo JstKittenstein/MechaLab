@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Arrow } from "@/components/brand";
 import { IsoAssembly } from "@/components/hero/iso";
-import { MapActions } from "@/components/map-actions";
+import { GameActions } from "@/components/game-actions";
 import type { Project } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 
@@ -38,10 +38,10 @@ export function ProjectPreview({ project, className = "", heading: Heading = "h3
 
   return (
     <li className={`ui-reveal ${className}`}>
-      {project.category === "map" ? (
+      {project.category === "game" ? (
         <div className="ui-frame ui-dark">
           {card}
-          <MapActions slug={project.slug} title={text.title} mapUrl={project.mapUrl} />
+          <GameActions slug={project.slug} title={text.title} mapUrl={project.mapUrl} />
         </div>
       ) : (
         <Link href={`/work/${project.slug}`} className="ui-frame ui-dark">{card}</Link>

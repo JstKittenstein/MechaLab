@@ -133,7 +133,7 @@
     "details": "View project details",
     "close": "Close",
     "newTab": "(opens in a new tab)",
-    "noLink": "The Roblox link for this map is not available yet.",
+    "play": "Play game", "noLink": "The Roblox link for this game is not available yet.",
     "leadReal": "A selection of Roblox work by MechaLab.",
     "shot": "{title}, screenshot {number}"
   },
