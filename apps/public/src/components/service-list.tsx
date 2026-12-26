@@ -22,7 +22,7 @@ export function ServiceList({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
         <li key={slug}>
           <div>
           <Tilt>
-          <Link href={`/services/${slug}`} className={`ui-grid border-2 border-ink p-6 focus-visible:-outline-offset-8 md:min-h-[27rem] md:p-10 ${tone[layer]}`}>
+          <Link href={`/services/${slug}`} className={`ui-grid border-2 border-ink p-6 motion-safe:shadow-[0_-20px_45px_rgb(0_0_0/0.35)] focus-visible:-outline-offset-8 md:min-h-[27rem] md:p-10 ${tone[layer]}`}>
             <div className="col-span-4 flex flex-col md:col-span-6">
               <Heading className="ui-title">{t(`${layer}.title`)}</Heading>
               <p className="ui-lead mt-5">{t(`${layer}.body`)}</p>

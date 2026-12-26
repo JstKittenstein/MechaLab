@@ -28,7 +28,6 @@ export function ArchiveStack({ children }: { children: ReactNode }) {
         inner.style.transformOrigin = "50% 0";
         inner.style.transform = `scale(${1 - depth * 0.08})`;
         inner.style.filter = depth > 0.01 ? `brightness(${1 - depth * 0.25})` : "";
-        inner.style.boxShadow = "0 -20px 45px rgb(0 0 0 / 0.35)";
       });
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(update); };
