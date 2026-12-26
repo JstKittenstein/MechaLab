@@ -1,29 +1,52 @@
+"use client";
+
 import Image from "next/image";
 import { useLocale } from "next-intl";
+import { useEffect, useState } from "react";
 import { ProjectDrawing } from "@/components/project-preview";
 import type { Project } from "@/content/projects";
 import { Link } from "@/i18n/navigation";
 
-/** One card for every map, made of each project's cover photo. */
+/** One card for every map: one full cover at a time, changing by itself. */
 export function MapCollage({ maps }: { maps: readonly Project[] }) {
   const locale = useLocale() as "id" | "en";
   const covers = maps.filter((map) => map.thumbnail);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    // Holds still while pointed at or focused, and for people who turned motion off.
+    if (paused || covers.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => setIndex((i) => (i + 1) % covers.length), 2500);
+    return () => clearInterval(timer);
+  }, [paused, covers.length]);
+
+  const current = covers[index % Math.max(1, covers.length)];
 
   return (
-    <div className="ui-reveal ui-frame ui-dark mt-10">
-      {covers.length ? (
-        <ul className="grid grid-cols-2 gap-2 p-2 md:grid-cols-3">
-          {covers.map((map) => (
-            <li key={map.slug}>
-              <Link href={`/work/${map.slug}`} className="block">
-                <span className="relative block aspect-video">
-                  <Image src={map.thumbnail!} alt="" fill sizes="(min-width: 48rem) 33vw, 50vw" className="object-cover" />
-                </span>
-                <span className="block px-1 py-2 font-semibold">{map.text[locale].title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+    <div
+      className="ui-reveal ui-frame ui-dark mt-10"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      {current ? (
+        <Link href={`/work/${current.slug}`} className="block">
+          <span className="relative block aspect-video overflow-hidden">
+            {covers.map((map) => (
+              <Image
+                key={map.slug}
+                src={map.thumbnail!}
+                alt=""
+                fill
+                sizes="(min-width: 80rem) 80rem, 100vw"
+                className={`object-cover transition-opacity duration-500 ${map === current ? "opacity-100" : "opacity-0"}`}
+              />
+            ))}
+          </span>
+          <span className="ui-heading block p-6">{current.text[locale].title}</span>
+        </Link>
       ) : (
         <div className="ui-blueprint p-6">
           <ProjectDrawing project={maps[0]!} className="ui-art h-56 w-full md:h-80" />
