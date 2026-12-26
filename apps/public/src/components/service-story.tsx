@@ -8,8 +8,9 @@ import { Machine3D } from "@/components/hero/machine-3d";
 import { services } from "@/content/services";
 import { Link } from "@/i18n/navigation";
 
-/** Pinned scrolling needs a wide, tall enough screen and motion allowed. */
-const query = "(min-width: 64rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference)";
+/** Pinned scrolling needs a tall enough screen and motion allowed. Phones stack it top and bottom. */
+const query = "(min-height: 32rem) and (prefers-reduced-motion: no-preference)";
+const wide = "(min-width: 64rem)";
 const subscribe = (change: () => void) => {
   const media = window.matchMedia(query);
   media.addEventListener("change", change);
@@ -77,11 +78,20 @@ function Story({ slug, layer, heading: Heading }: { slug: string; layer: Layer; 
       progress.current = p;
       const zoom = smooth(p / IN) * (1 - smooth((p - (1 - OUT)) / OUT));
       // As a card, the model is sized and centred to sit inside the dark window.
-      const host = model.current!;
-      const left = 0.56 * pin.offsetWidth, right = card.current!.offsetLeft + card.current!.offsetWidth - 40;
-      const small = Math.min(1, (right - left) / host.offsetWidth);
+      const host = model.current!, box = card.current!;
+      let small: number, x = 0, y = 0;
+      if (window.matchMedia(wide).matches) {
+        const left = 0.56 * pin.offsetWidth, right = box.offsetLeft + box.offsetWidth - 40;
+        small = Math.min(1, (right - left) / host.offsetWidth);
+        x = (left + right) / 2 - (host.offsetLeft + host.offsetWidth / 2);
+      } else {
+        // Narrow screens: the window is the lower part of the card.
+        const upper = 0.56 * vh, lower = box.offsetTop + box.offsetHeight - 16;
+        small = Math.min(1, (lower - upper) / host.offsetHeight);
+        y = (upper + lower) / 2 - (host.offsetTop + host.offsetHeight / 2);
+      }
       host.style.scale = String(small + (1.05 - small) * zoom);
-      host.style.translate = `${((left + right) / 2 - (host.offsetLeft + host.offsetWidth / 2)) * (1 - zoom)}px 0`;
+      host.style.translate = `${x * (1 - zoom)}px ${y * (1 - zoom)}px`;
       pin.style.setProperty("--z", zoom.toFixed(4));
       show(overview.current!, clamp(1 - zoom * 2.5));
       const span = (1 - IN - OUT) / PANELS;
