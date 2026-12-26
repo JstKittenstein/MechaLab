@@ -1,4 +1,5 @@
 import { useMessages, useTranslations } from "next-intl";
+import { ArchiveStack } from "@/components/archive-stack";
 import { Arrow } from "@/components/brand";
 import { Tilt } from "@/components/tilt";
 import { Machine3D } from "@/components/hero/machine-3d";
@@ -16,9 +17,10 @@ export function ServiceList({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
   const t = useTranslations("services");
   const messages = useMessages() as unknown as typeof import("@repo/i18n").messages.en;
   return (
-    <ul className="ui-stack grid gap-5">
-      {services.map(({ slug, layer }, i) => (
-        <li key={slug} style={{ "--i": i } as React.CSSProperties}>
+    <ArchiveStack>
+      {services.map(({ slug, layer }) => (
+        <li key={slug}>
+          <div>
           <Tilt>
           <Link href={`/services/${slug}`} className={`ui-grid border-2 border-ink p-6 focus-visible:-outline-offset-8 md:min-h-[27rem] md:p-10 ${tone[layer]}`}>
             <div className="col-span-4 flex flex-col md:col-span-6">
@@ -29,13 +31,14 @@ export function ServiceList({ heading: Heading = "h3" }: { heading?: "h2" | "h3"
               </ul>
               <span className="mt-6 flex justify-end"><Arrow /></span>
             </div>
-            <div className="ui-blueprint col-span-4 flex items-center justify-center bg-ink p-4 md:col-span-5 md:col-start-8">
+            <div className="ui-blueprint col-span-4 flex items-center justify-center bg-ink p-4 max-md:p-2 md:col-span-5 md:col-start-8">
               <Machine3D focus={layer} solo className="ui-art h-56 w-full md:h-80" />
             </div>
           </Link>
           </Tilt>
+          </div>
         </li>
       ))}
-    </ul>
+    </ArchiveStack>
   );
 }
