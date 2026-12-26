@@ -25,7 +25,8 @@ export default function Page({ params }: PageProps<"/[locale]/work">) {
       <PageIntro title={t("title")} lead={t(hasRealProjects ? "leadReal" : "lead")} />
       <div className="ui-dark">
         {sections.map((category) => {
-          const list = projects.filter((p) => p.category === category);
+          // The map card shows the cover of every map and game.
+          const list = projects.filter((p) => p.category === category || (category === "map" && p.category === "game"));
           return (
             <section key={category} id={category} aria-labelledby={`${category}-title`} className="border-t-2 border-[var(--rule)]">
               <Container className="ui-section">
