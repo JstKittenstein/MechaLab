@@ -35,9 +35,7 @@ export default function Page({ params }: PageProps<"/[locale]">) {
           stages={{ world: { title: t("story.world.title"), body: t("story.world.body") }, systems: { title: t("story.systems.title"), body: t("story.systems.body") }, interface: { title: t("story.interface.title"), body: t("story.interface.body") } }}
           final={{ title: t("story.final.title"), body: t("story.final.body") }}
           labels={{ world: t("layers.world"), systems: t("layers.systems"), interface: t("layers.interface") }}
-          nav={t("hero.legend")}
-          pause={t("hero.pause")}
-          play={t("hero.play")}
+          caption={locale === "id" ? "Lapisan" : "Layer"}
         />
       </div>
 

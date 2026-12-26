@@ -8,19 +8,19 @@ import type { AssemblyScene } from "./scene";
 type Copy = { title: string; body: string };
 type Props = {
   intro: ReactNode; stages: Record<Layer, Copy>; final: Copy;
-  labels: Record<Layer, string>; nav: string; pause: string; play: string;
+  labels: Record<Layer, string>; caption: string;
 };
 
 /** Progress at which each stage is centred; scene.ts uses the same stops. */
 const STOPS = [0, 0.25, 0.5, 0.75, 0.95];
 
-export function HeroStory({ intro, stages, final, labels, nav, pause, play }: Props) {
+export function HeroStory({ intro, stages, final, labels, caption }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const panels = useRef<(HTMLDivElement | null)[]>([]);
   const scene = useRef<AssemblyScene | null>(null);
   const [live, setLive] = useState(false);
-  const [playing, setPlaying] = useState(true);
+  const badge = useRef<HTMLParagraphElement>(null);
 
   // Static page stays for reduced motion, data saver, or missing WebGL.
   useEffect(() => {
@@ -53,6 +53,13 @@ export function HeroStory({ intro, stages, final, labels, nav, pause, play }: Pr
         panel.style.pointerEvents = o > 0.5 ? "auto" : "none";
         panel.inert = o === 0;
       });
+      // The layer whose stage is nearest; none on the opening and closing stages.
+      const layer = layers[STOPS.findIndex((stop) => Math.abs(p - stop) <= 0.125) - 1];
+      if (badge.current) {
+        const next = layer ? `${caption}: ${labels[layer]}` : "";
+        if (badge.current.textContent !== next) badge.current.textContent = next;
+        badge.current.style.visibility = next ? "visible" : "hidden";
+      }
       scene.current?.setProgress(p);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -75,16 +82,7 @@ export function HeroStory({ intro, stages, final, labels, nav, pause, play }: Pr
       scene.current = null;
       els.forEach((panel) => { if (panel) { panel.removeAttribute("style"); panel.inert = false; } });
     };
-  }, [live]);
-
-  useEffect(() => { scene.current?.setPlaying(playing); }, [playing]);
-
-  const jump = (stage: number) => {
-    const el = track.current, view = el?.firstElementChild as HTMLElement | null;
-    if (!el || !view) return;
-    const start = el.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(view).top);
-    window.scrollTo({ top: start + STOPS[stage]! * (el.offsetHeight - view.offsetHeight) });
-  };
+  }, [live, caption, labels]);
 
   const text = [
     intro,
@@ -111,12 +109,8 @@ export function HeroStory({ intro, stages, final, labels, nav, pause, play }: Pr
         {live && (
           <div className="relative min-h-0 flex-1">
             <div ref={host} className="absolute inset-0" />
-            <div role="group" aria-label={nav} className="absolute inset-x-2 bottom-2 flex flex-wrap justify-end gap-px">
-              {layers.map((l, i) => (
-                <button key={l} type="button" onClick={() => jump(i + 1)} className="min-h-11 bg-coal px-3 text-sm font-semibold">{labels[l]}</button>
-              ))}
-              <button type="button" onClick={() => setPlaying(!playing)} className="min-h-11 bg-coal px-3 text-sm font-semibold">{playing ? pause : play}</button>
-            </div>
+            {/* Says which layer is on screen; filled while scrolling, hidden on the opening and closing stages. */}
+            <p ref={badge} aria-live="polite" className="absolute bottom-2 right-2 bg-coal px-3 py-2 text-sm font-semibold" style={{ visibility: "hidden" }} />
           </div>
         )}
       </div>
