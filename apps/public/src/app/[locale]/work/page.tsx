@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { ContactCta } from "@/components/contact-cta";
+import { MapCollage } from "@/components/map-collage";
 import { PageIntro } from "@/components/page-intro";
 import { ProjectPreview } from "@/components/project-preview";
 import { hasRealProjects, projects } from "@/content/projects";
@@ -32,6 +33,8 @@ export default function Page({ params }: PageProps<"/[locale]/work">) {
                 <p className="ui-lead ui-muted mt-4">{t(`sections.${category}.lead`)}</p>
                 {list.length === 0 ? (
                   <p className="ui-muted mt-10 border border-[var(--rule)] p-6">{t("none")}</p>
+                ) : category === "map" ? (
+                  <MapCollage maps={list} />
                 ) : (
                   <ul className="ui-grid mt-10">
                     {list.map((p) => <ProjectPreview key={p.slug} project={p} className="col-span-4 md:col-span-6" />)}
