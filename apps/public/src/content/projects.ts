@@ -29,6 +29,27 @@ type Entry = {
 
 const entries: readonly Entry[] = [
   {
+    slug: "golden-monks",
+    category: "game",
+    layers: ["world"],
+    featured: true,
+    mapUrl: "https://www.roblox.com/share?code=21687464e0eeb34c9ad238048c7f96c2&type=ExperienceDetails&stamp=1798278030301",
+    text: {
+      id: { title: "Golden Monks", summary: "Lounge, bar, dan social space mewah bernuansa emas.", body: "Golden Monks adalah tempat nongkrong di atas air dengan bangunan kaca melengkung dan garis cahaya keemasan, berlatar langit senja merah. Pemain masuk lewat lobi berkarpet merah, lalu bisa duduk di booth melingkar, mampir ke bar bermeja marmer, atau kumpul dekat meja DJ di bawah lampu gantung cincin. Di luar ada taman, teras, dan area parkir valet.", features: ["Lounge dengan booth melingkar", "Bar bermeja marmer", "Meja DJ", "Lobi resepsionis", "Taman dan parkir valet"] },
+      en: { title: "Golden Monks", summary: "An elegant golden lounge, bar and social space.", body: "Golden Monks is a waterside hangout: a curved glass building lined with warm gold light under a deep red evening sky. Players arrive through a red-carpet lobby, then settle into curved booths, stop by the marble bar or gather near the DJ deck beneath ringed chandeliers. Outside there is a garden, a terrace and valet parking.", features: ["Lounge with curved booths", "Marble bar", "DJ deck", "Reception lobby", "Garden and valet parking"] },
+    },
+    gallery: [
+      { file: "exterior.jpg", alt: { id: "Bangunan Golden Monks di atas air", en: "Golden Monks building over the water" } },
+      { file: "entrance-sign.jpg", alt: { id: "Papan nama dan tangga masuk", en: "Entrance sign and stairs" } },
+      { file: "glass-lounge.jpg", alt: { id: "Lounge dua lantai berdinding kaca", en: "Two-floor glass-walled lounge" } },
+      { file: "lounge-booths.jpg", alt: { id: "Booth melingkar dan meja DJ", en: "Curved booths and DJ deck" } },
+      { file: "bar.jpg", alt: { id: "Area bar dengan meja marmer", en: "Bar with a marble counter" } },
+      { file: "reception.jpg", alt: { id: "Lobi resepsionis", en: "Reception lobby" } },
+      { file: "valet-garden.jpg", alt: { id: "Parkir valet dan taman", en: "Valet parking and garden" } },
+      { file: "front-view.jpg", alt: { id: "Tampak depan", en: "Front view" } },
+    ],
+  },
+  {
     slug: "sample-game-experience",
     category: "game",
     layers: ["world", "systems", "interface"],

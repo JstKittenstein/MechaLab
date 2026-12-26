@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import { Arrow } from "@/components/brand";
 import { ProjectDrawing } from "@/components/project-preview";
 import type { Project } from "@/content/projects";
 
@@ -36,6 +37,11 @@ export function MapCollage({ maps }: { maps: readonly Project[] }) {
           <ProjectDrawing project={maps[0]!} className="ui-art h-56 w-full md:h-80" />
         </div>
       )}
+      {maps.map((map) => map.mapUrl && (
+        <a key={map.slug} href={map.mapUrl} target="_blank" rel="noopener noreferrer" className="ui-button ui-button-signal m-4">
+          {t("visit")}: {map.text[locale].title}<span className="sr-only">{t("newTab")}</span><Arrow />
+        </a>
+      ))}
       {sample && <p className="m-6 w-fit bg-signal px-2 py-1 text-sm font-bold text-ink">{t("sample")}</p>}
     </div>
   );
