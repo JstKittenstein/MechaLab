@@ -106,7 +106,7 @@
 /* Service story: a card whose dark window grows to fill the screen. --z runs 0 (card) to 1 (zoomed). */
 @layer components {
   /* Each card stays pinned while the next one (pulled up 170svh) slides over it from the right. */
-  .ui-story { height: 560lvh; margin-inline: calc(50% - 50vw); pointer-events: none; }
+  .ui-story { overflow-x: clip; height: 560lvh; margin-inline: calc(50% - 50vw); pointer-events: none; }
   .ui-story + .ui-story { margin-top: -170lvh; }
   .ui-story:last-child { height: 490lvh; }
   .ui-story-view { --z: 0; --bar: calc(100lvh - 100dvh); --side: max(var(--gutter), (100vw - 82rem) / 2); position: sticky; top: 0; height: 100lvh; overflow: hidden; visibility: hidden; pointer-events: auto; }
